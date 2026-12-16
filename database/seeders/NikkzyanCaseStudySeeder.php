@@ -18,13 +18,15 @@ use Illuminate\Support\Facades\Storage;
  */
 class NikkzyanCaseStudySeeder extends Seeder
 {
+    public const SLUG = 'nikkzyan';
+
     private const MEDIA_SOURCE = 'seeders/media/nikkzyan';
 
     private const MEDIA_DIRECTORY = 'projects/nikkzyan';
 
     public function run(): void
     {
-        $project = Project::firstOrNew(['slug' => 'nikkzyan']);
+        $project = Project::firstOrNew(['slug' => self::SLUG]);
 
         $project->fill([
             'title' => 'Nikkzyan',

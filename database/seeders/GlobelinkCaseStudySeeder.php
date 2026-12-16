@@ -18,13 +18,15 @@ use Illuminate\Support\Facades\Storage;
  */
 class GlobelinkCaseStudySeeder extends Seeder
 {
+    public const SLUG = 'globelink';
+
     private const MEDIA_SOURCE = 'seeders/media/globelink';
 
     private const MEDIA_DIRECTORY = 'projects/globelink';
 
     public function run(): void
     {
-        $project = Project::firstOrNew(['slug' => 'globelink']);
+        $project = Project::firstOrNew(['slug' => self::SLUG]);
 
         $project->fill([
             'title' => 'Globelink',

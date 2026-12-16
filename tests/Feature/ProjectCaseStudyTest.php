@@ -4,6 +4,7 @@ use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Filament\Resources\Projects\Pages\ListProjects;
 use App\Models\Project;
 use App\Models\User;
+use Database\Seeders\CaseStudySeeder;
 use Database\Seeders\GlobelinkCaseStudySeeder;
 use Database\Seeders\NikkzyanCaseStudySeeder;
 use Database\Seeders\NoorTeNakhraCaseStudySeeder;
@@ -260,4 +261,23 @@ test('the skrutim seeder publishes the case study with its mockups and keeps the
     $this->get(route('work.show', 'skrutim'))
         ->assertSee(Storage::disk('public')->url('projects/skrutim/desktop-scroll.mp4'))
         ->assertSee('href="https://skrutim.com"', false);
+});
+
+test('the case study seeder adds only the case studies that are missing and leaves existing ones untouched', function () {
+    Storage::fake('public');
+    $editedInAdmin = Project::factory()->create(['slug' => 'skrutim', 'title' => 'Skrutim, edited in admin']);
+
+    $this->seed(CaseStudySeeder::class);
+
+    expect(Project::pluck('slug')->sort()->values()->all())
+        ->toBe(['globelink', 'nikkzyan', 'noor-te-nakhra', 'shyam-granite', 'skrutim'])
+        ->and($editedInAdmin->fresh()->title)->toBe('Skrutim, edited in admin');
+    Storage::disk('public')->assertExists('projects/globelink/cover.webp');
+    Storage::disk('public')->assertMissing('projects/skrutim/cover.webp');
+
+    Project::where('slug', 'globelink')->update(['title' => 'Globelink, edited in admin']);
+    $this->seed(CaseStudySeeder::class);
+
+    expect(Project::count())->toBe(5)
+        ->and(Project::where('slug', 'globelink')->value('title'))->toBe('Globelink, edited in admin');
 });

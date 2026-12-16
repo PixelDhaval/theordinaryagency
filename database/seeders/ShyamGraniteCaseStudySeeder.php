@@ -18,13 +18,15 @@ use Illuminate\Support\Facades\Storage;
  */
 class ShyamGraniteCaseStudySeeder extends Seeder
 {
+    public const SLUG = 'shyam-granite';
+
     private const MEDIA_SOURCE = 'seeders/media/shyam-granite';
 
     private const MEDIA_DIRECTORY = 'projects/shyam-granite';
 
     public function run(): void
     {
-        $project = Project::firstOrNew(['slug' => 'shyam-granite']);
+        $project = Project::firstOrNew(['slug' => self::SLUG]);
 
         $project->fill([
             'title' => 'Shyam Granite',

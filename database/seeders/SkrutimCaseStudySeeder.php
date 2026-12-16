@@ -18,13 +18,15 @@ use Illuminate\Support\Facades\Storage;
  */
 class SkrutimCaseStudySeeder extends Seeder
 {
+    public const SLUG = 'skrutim';
+
     private const MEDIA_SOURCE = 'seeders/media/skrutim';
 
     private const MEDIA_DIRECTORY = 'projects/skrutim';
 
     public function run(): void
     {
-        $project = Project::firstOrNew(['slug' => 'skrutim']);
+        $project = Project::firstOrNew(['slug' => self::SLUG]);
 
         $project->fill([
             'title' => 'Skrutim',
