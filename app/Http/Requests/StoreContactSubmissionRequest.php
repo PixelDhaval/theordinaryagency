@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\ProductCatalog;
 use App\Support\ServiceCatalog;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -24,7 +25,7 @@ class StoreContactSubmissionRequest extends FormRequest
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:255'],
             'company' => ['nullable', 'string', 'max:160'],
-            'service' => ['nullable', 'string', Rule::in(ServiceCatalog::all()->pluck('name'))],
+            'service' => ['nullable', 'string', Rule::in(ServiceCatalog::all()->pluck('name')->merge(ProductCatalog::all()->pluck('name')))],
             'message' => ['required', 'string', 'min:10', 'max:5000'],
             // Honeypot: hidden from people, filled by naive bots.
             'website' => ['prohibited'],

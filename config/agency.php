@@ -30,4 +30,10 @@ return [
 
     'og_image' => 'img/og-default.jpg',
 
+    /*
+    | Where the studio takes work from, used as schema.org areaServed: India first, plus remote clients abroad.
+    */
+
+    'area_served' => ['India', 'Worldwide'],
+
 ];

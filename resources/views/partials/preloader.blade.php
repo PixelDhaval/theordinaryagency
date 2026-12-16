@@ -1,7 +1,7 @@
 <div id="preloader" class="fixed inset-0 z-[150] flex flex-col justify-between bg-ink px-5 py-6 text-paper sm:px-10 sm:py-8" aria-hidden="true">
     <div class="flex items-start justify-between text-eyebrow uppercase tracking-[0.25em] text-fg-muted-inverse">
         <span data-preloader-fade>The Ordinary Agency</span>
-        <span data-preloader-fade>Branding &amp; Design</span>
+        <span data-preloader-fade>Web &amp; Software</span>
     </div>
 
     <div class="flex justify-center">

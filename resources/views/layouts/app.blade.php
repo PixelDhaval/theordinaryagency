@@ -1,7 +1,8 @@
 @php
     $navigation = [
-        ['label' => 'Work', 'route' => 'work'],
         ['label' => 'Services', 'route' => 'services'],
+        ['label' => 'Products', 'route' => 'products'],
+        ['label' => 'Work', 'route' => 'work'],
         ['label' => 'Process', 'route' => 'process'],
         ['label' => 'About', 'route' => 'about'],
         ['label' => 'Journal', 'route' => 'journal'],

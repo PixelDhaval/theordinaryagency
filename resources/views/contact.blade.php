@@ -1,14 +1,17 @@
 @extends('layouts.app')
 
 @section('title', 'Contact Us | Book a Call | The Ordinary Agency')
-@section('description', 'Ready to start your branding, packaging, or design project? Book a quick call with our studio or reach out directly.')
+@section('description', 'Planning a website, online store, CRM, ERP, SaaS product or SEO project? Book a quick call with our studio or send us the details directly.')
 
 @php
     $email = config('agency.email');
     $phone = config('agency.phone');
     $bookingUrl = config('agency.booking_url');
     $social = config('agency.social');
-    $services = \App\Support\ServiceCatalog::all()->pluck('name');
+    $enquiryOptions = [
+        'Services' => \App\Support\ServiceCatalog::all()->pluck('name'),
+        'Products' => \App\Support\ProductCatalog::all()->pluck('name'),
+    ];
 
     $fieldClasses = 'mt-3 w-full border-0 border-b bg-transparent px-0 py-3 text-lg outline-none transition-colors placeholder:text-fg-muted/60 focus:border-ink focus:ring-0';
 
@@ -29,7 +32,7 @@
     <x-page-header
         :breadcrumbs="[['label' => 'Contact']]"
         eyebrow="Contact"
-        intro="Book a quick call to talk through your project - branding, packaging, pitch decks, social, brochures, or UI/UX."
+        intro="Book a quick call to talk through your project - a website, online store, CMS, CRM, ERP, SaaS product or SEO. Or ask us about FinZero and The Vow Theory."
     >
         Let’s <span class="accent">talk</span>
     </x-page-header>
@@ -82,8 +85,12 @@
                         <label for="service" class="text-eyebrow uppercase tracking-[0.2em] text-fg-muted">Interested in</label>
                         <select id="service" name="service" @class([$fieldClasses, 'border-border'])>
                             <option value="">Not sure yet</option>
-                            @foreach ($services as $service)
-                                <option value="{{ $service }}" @selected(old('service', request('service')) === $service)>{{ $service }}</option>
+                            @foreach ($enquiryOptions as $group => $options)
+                                <optgroup label="{{ $group }}">
+                                    @foreach ($options as $option)
+                                        <option value="{{ $option }}" @selected(old('service', request('service')) === $option)>{{ $option }}</option>
+                                    @endforeach
+                                </optgroup>
                             @endforeach
                         </select>
                         @error('service') <p class="mt-2 text-sm text-red-700">{{ $message }}</p> @enderror

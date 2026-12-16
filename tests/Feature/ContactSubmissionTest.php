@@ -11,8 +11,8 @@ test('a valid enquiry is stored and the visitor sees a confirmation', function (
         'name' => 'Ada Lovelace',
         'email' => 'ada@example.com',
         'company' => 'Analytical Engines',
-        'service' => 'Branding',
-        'message' => 'We are launching a new product line and need an identity.',
+        'service' => 'CRM Development',
+        'message' => 'Our sales team has outgrown spreadsheets and needs a CRM.',
     ])
         ->assertRedirect(route('contact').'#enquiry')
         ->assertSessionHas('contact_status');
@@ -22,9 +22,29 @@ test('a valid enquiry is stored and the visitor sees a confirmation', function (
     expect($submission)
         ->name->toBe('Ada Lovelace')
         ->email->toBe('ada@example.com')
-        ->service->toBe('Branding')
+        ->service->toBe('CRM Development')
         ->read_at->toBeNull()
         ->ip_address->not->toBeNull();
+});
+
+test('an enquiry can be about one of our products', function () {
+    $this->post(route('contact.store'), [
+        'name' => 'Ada Lovelace',
+        'email' => 'ada@example.com',
+        'service' => 'FinZero',
+        'message' => 'We would like to try FinZero for our invoicing.',
+    ])->assertSessionHasNoErrors();
+
+    expect(ContactSubmission::sole()->service)->toBe('FinZero');
+});
+
+test('an enquiry about a retired service is rejected', function () {
+    $this->post(route('contact.store'), [
+        'name' => 'Ada Lovelace',
+        'email' => 'ada@example.com',
+        'service' => 'Branding',
+        'message' => 'We are launching a new product line and need an identity.',
+    ])->assertSessionHasErrors('service');
 });
 
 test('name, email and message are required', function () {

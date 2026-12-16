@@ -168,7 +168,7 @@ function initAnatomy(root) {
         const drawing = reduceMotion ? null : buildDrawing(stage);
 
         if (drawing) {
-            ScrollTrigger.create({ trigger: stage, start: 'top 75%', once: true, onEnter: () => drawing.play() });
+            ScrollTrigger.create({ trigger: stage, start: 'top 75%', onEnter: () => drawing.play() });
         }
 
         modes.forEach((button) => {
@@ -223,7 +223,7 @@ function initInUse(root) {
             duration: 1,
             stagger: 0.07,
             ease: 'back.out(1.6)',
-            scrollTrigger: { trigger: icons[0], start: 'top 85%', once: true },
+            scrollTrigger: { trigger: icons[0], start: 'top 85%', toggleActions: 'play none none none' },
         });
     }
 }

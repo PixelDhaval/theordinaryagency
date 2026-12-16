@@ -1,8 +1,8 @@
 @php
     // Inline @section values are already HTML-escaped by Blade, so they are echoed raw below.
     $siteName = config('agency.name');
-    $pageTitle = trim($__env->yieldContent('title')) ?: e($siteName.' - Branding & Design Studio');
-    $pageDescription = trim($__env->yieldContent('description')) ?: e('A branding and design studio for packaging, pitch decks, social, brochures, and UI/UX. See the work, then book a call to start your project.');
+    $pageTitle = trim($__env->yieldContent('title')) ?: e($siteName.' - Web & Software Development Studio');
+    $pageDescription = trim($__env->yieldContent('description')) ?: e('Websites, online stores, CRMs, ERPs, SaaS and SEO, designed and built in-house by one studio. See what we build, then book a call to start.');
     $canonical = trim($__env->yieldContent('canonical')) ?: url()->current();
     $robots = trim($__env->yieldContent('robots')) ?: (app()->isProduction() ? 'index, follow, max-image-preview:large' : 'noindex, nofollow');
     $ogType = trim($__env->yieldContent('og_type')) ?: 'website';
@@ -14,6 +14,14 @@
         'name' => $siteName,
         'url' => url('/'),
         'logo' => asset('img/logo/logo-light.png'),
+        'description' => 'A web and software development studio building websites, e-commerce stores, CRMs, ERPs, SaaS products and SEO programmes.',
+        'areaServed' => config('agency.area_served'),
+        'knowsAbout' => \App\Support\ServiceCatalog::all()->pluck('name')->all(),
+        'owns' => \App\Support\ProductCatalog::all()->map(fn ($product) => [
+            '@type' => 'SoftwareApplication',
+            'name' => $product->name,
+            'url' => route('products.show', $product->slug),
+        ])->all(),
         'email' => config('agency.email'),
         'telephone' => config('agency.phone'),
         'sameAs' => array_values(config('agency.social')) ?: null,

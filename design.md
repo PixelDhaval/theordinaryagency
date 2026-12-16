@@ -12,7 +12,7 @@ Five rules, pulled from the studio's own copy (`content/pages/home.md`, `content
 2. **Clarity over decoration.** No gradients, no accent colors, no ornamental icons. The mark, the type, and negative space do the work.
 3. **Considered motion, not spectacle.** Motion exists to reveal structure and add polish - slow, quiet, confident. Never flashy, never distracting from copy.
 4. **Black and white, full stop.** No secondary brand color. Contrast and grayscale tone are the entire visual palette.
-5. **Content leads, chrome follows.** The six services and the work are the product. UI recedes; copy and case studies are the hero.
+5. **Content leads, chrome follows.** The seven services (in three segments), the two products and the work are the product. UI recedes; copy and case studies are the hero.
 
 ---
 
@@ -75,7 +75,7 @@ Strictly monochrome - no hue anywhere in the UI (photography/video grayscale tre
 **Usage rules**
 - Default page background is `--color-bg` (off-white) with `--color-fg` (off-black) text - this is the state for ~90% of the site.
 - Dark sections (hero, footer, "Clients"/closing CTA band) invert: `--color-bg-inverse` background, `--color-fg-inverse` text, `logo-dark.png` mark.
-- `--color-fg-muted` is for secondary copy (meta text, captions, filter labels like the `[All] [Branding] …` filters in `work.md`/`journal.md`) - never for body copy.
+- `--color-fg-muted` is for secondary copy (meta text, captions, filter labels like the `[All] [Website Development] …` filters in `work.md`/`journal.md`) - never for body copy.
 - No focus-ring color beyond `--color-fg` - use a 2px solid outline in the current text color, offset 2px, to keep full-contrast accessibility without introducing a new hue.
 - `--color-overlay` is reserved for the gradient scrim over the hero video (see §6), not for general card overlays.
 
@@ -94,7 +94,7 @@ Two self-hosted families, served from `public/fonts/` (WOFF2 converted from the 
 
 **Glyph gap:** Adam has no `-`, `’`, `“ ”` or `…`. `--font-display` falls back to TT Firs Neue for those characters, so use Adam only for short display text that avoids them. Never use it for paragraphs.
 
-**Neither family has an italic.** Emphasis inside a headline comes from contrast of face and weight, not slant: the main line is set in TT Firs Neue 500 with tight tracking, and the accent words are set in Adam Light through the `.accent` class. For example: "Branding and design agency for brands that want to <span class="accent">stand out</span>". Never apply `italic` (browsers would fake an oblique).
+**Neither family has an italic.** Emphasis inside a headline comes from contrast of face and weight, not slant: the main line is set in TT Firs Neue 500 with tight tracking, and the accent words are set in Adam Light through the `.accent` class. For example: "Websites and software, designed and built to <span class="accent">actually work</span>". Never apply `italic` (browsers would fake an oblique).
 
 | Role | Face / weight | Tracking | Notes |
 |---|---|---|---|
@@ -138,7 +138,7 @@ This is the centerpiece of the brief: a minimal, elegant landing page carried by
 
 ### 6.1 Hero video
 
-- **Content direction:** abstract, monochrome, slow. Options in order of preference: (a) extreme slow-motion footage of material/craft relevant to the six services (ink spreading, paper folding, print being pulled, packaging being assembled) graded to pure black-and-white; (b) a slow, looping morph/breathing animation of the logo ring itself; (c) desaturated slow-pan footage of real finished work once case studies exist. Never stock "team laughing at laptop" footage.
+- **Content direction:** abstract, monochrome, slow. Options in order of preference: (a) extreme slow-motion footage of material/craft relevant to building things (ink spreading, paper folding, light tracing a grid, a cursor drawing a line) graded to pure black-and-white; (b) a slow, looping morph/breathing animation of the logo ring itself; (c) desaturated slow-pan footage of real finished work once case studies exist. Never stock "team laughing at laptop" footage.
 - **Format:** `video/webm` (VP9) primary + `video/mp4` (H.264) fallback, served via `<picture>`-style `<video>` with both `<source>`s. Target ≤ 6MB for an 8–15s loop at 1080p - compress hard; this is a hero background, not a feature film.
 - **Behavior:** `autoplay muted loop playsinline`, no controls. A `poster` attribute set to a still frame (grayscale JPG) covers the load gap and is what search engines/social previews see.
 - **Overlay:** a fixed gradient scrim (`linear-gradient(to bottom, var(--color-overlay), transparent 40%, var(--color-overlay) 100%)`) sits between the video and the nav/headline so white text and the `logo-dark.png` mark stay legible regardless of the footage underneath.
@@ -192,7 +192,7 @@ Keep this native and dependency-free: use the browser's View Transitions API (`d
 | **Nav** | Logo mark + text lockup left, 2–3 top-level links + "Book a call" ghost button right. Transparent-over-video → solid-on-scroll per §6.3. Mobile: collapses to a single-line menu button, full-screen overlay menu on open (no slide-out drawer - keep it full and quiet). |
 | **Button (primary)** | Ghost style, 1px border in current context color, invert-fill on hover (§6.3). Used for every CTA - "Book a call," "See our work," etc. |
 | **Button (text link)** | Underline-wipe + arrow nudge (§6.3). Used inline within copy, e.g. "explore our design services." |
-| **Service card** | Title (H3) + 2–3 line description + text-link CTA. No icons - six services are differentiated by name and copy alone, matching the brief's instruction to avoid "vague" category icons competitors use. |
+| **Service card** | Title (H3) + 2–3 line description + text-link CTA. No icons - services are differentiated by name, segment and copy alone; service and product heroes use the typographic `x-system-diagram` panel instead of photography (spec: `seo/content/GRAPHICS.md`), matching the brief's instruction to avoid "vague" category icons competitors use. |
 | **Work card** | Image (grayscale per §7) + client/project name + discipline tag (`--text-small`, `--color-fg-muted`) + one-line outcome. Links to `/work/{slug}`. |
 | **Journal card** | Title + excerpt + category tag + date, same visual weight as work cards for consistency. |
 | **Filter bar** (`/work`, `/journal`) | Plain text pills, active state = underline, not a filled badge - avoids introducing a second "selected" color. |
@@ -205,8 +205,8 @@ Keep this native and dependency-free: use the browser's View Transitions API (`d
 
 Mapped directly to the finished copy in `content/pages/`, not re-invented:
 
-- **Home (`/`)** - Hero: full-bleed motion video (§6.1) with H1 "Branding and design agency for brands that want to stand out," single ghost CTA. Then, in order: services strip (6 cards, §8), recent work grid (conditionally rendered - the copy itself says launch only once real case studies exist), philosophy section ("Design that's considered, not crowded") as a quiet text-only break with generous whitespace, 4-step process teaser, dark clients/proof band (conditional, same rule), dark closing CTA band.
-- **Services (`/services`)** - Light page. Intro paragraph, then the "which service do you need" scenario guide as a simple 2-column list (scenario → service link), then six service sections in document order (matches the brief's mandated coverage of all six), each ending in its own CTA link. No hero video here - motion budget is spent on the homepage; inner pages stay calm.
+- **Home (`/`)** - Hero: full-bleed motion video (§6.1) with H1 "Websites and software, designed and built to actually work," single ghost CTA. Then, in order: services list (7 rows linking to each service page, segment shown under each name, typographic hover preview), dark products band (FinZero, The Vow Theory), recent work grid (conditionally rendered - the copy itself says launch only once real case studies exist), philosophy section ("Design and engineering, not one or the other") as a quiet text-only break with generous whitespace, 4-step process teaser, dark clients/proof band (conditional, same rule), dark closing CTA band.
+- **Services (`/services`)** - Light page. Intro paragraph, then the "which service do you need" scenario guide as a simple 2-column list (scenario → service link), then the three segments (Websites & Commerce, Business Software, Growth) as alternating light/dark bands, each listing its services with a summary, three points and a link, then a products teaser. No hero video here - motion budget is spent on the homepage; inner pages stay calm.
 - **Service detail (`/services/{slug}`)** - Standard content page: H1 service name, description, deliverables list, CTA. Reuses the ghost-button and text-link patterns, no new components.
 - **Work (`/work`)** - Filter bar (§8) + work card grid (§8). Grid is the whole page; keep chrome minimal so images carry it.
 - **Process (`/process`)** - Four numbered sections (Discovery/Concept/Design & Refinement/Delivery), rendered as a vertical timeline using the divider rule from §5 between steps rather than cards - this page is sequential, not a grid.

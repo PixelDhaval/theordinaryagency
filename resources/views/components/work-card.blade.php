@@ -27,7 +27,19 @@
                     <span class="text-ink">{{ $project->client }}</span> - {{ $project->summary }}
                 </p>
             </div>
-            <span class="pt-1.5 text-eyebrow tabular-nums text-fg-muted">{{ $project->year }}</span>
+            <span class="shrink-0 pt-1.5 text-right text-eyebrow uppercase tracking-[0.15em] tabular-nums text-fg-muted">
+                {{ $project->year }}
+                @if ($project->industry)
+                    <span class="mt-1 block">{{ $project->industry }}</span>
+                @endif
+            </span>
         </div>
+
+        @if ($headline = $project->results[0] ?? null)
+            <p data-reveal class="mt-5 flex items-baseline gap-3 border-t border-border pt-4">
+                <span class="text-h2 font-medium leading-none tracking-[-0.035em] tabular-nums">{{ $headline['value'] }}</span>
+                <span class="text-sm text-fg-muted">{{ $headline['label'] }}</span>
+            </p>
+        @endif
     </a>
 </article>

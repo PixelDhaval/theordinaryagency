@@ -2,6 +2,7 @@
 
 use App\Models\Post;
 use App\Models\Project;
+use App\Support\ProductCatalog;
 use App\Support\ServiceCatalog;
 
 beforeEach(function () {
@@ -18,7 +19,7 @@ test('pages include canonical, open graph and organization schema', function () 
 });
 
 test('inner pages render breadcrumbs with matching schema', function () {
-    $service = ServiceCatalog::find('branding');
+    $service = ServiceCatalog::find('crm-development');
 
     $this->get(route('services.show', $service->slug))
         ->assertOk()
@@ -42,12 +43,18 @@ test('sitemap lists every page and service', function () {
         ->assertOk()
         ->assertHeader('Content-Type', 'application/xml');
 
-    collect(['home', 'services', 'work', 'process', 'about', 'journal', 'contact'])
+    collect(['home', 'services', 'products', 'work', 'process', 'about', 'journal', 'contact'])
         ->each(fn (string $route) => $response->assertSee('<loc>'.route($route).'</loc>', false));
 
     ServiceCatalog::all()->each(
         fn ($service) => $response->assertSee('<loc>'.route('services.show', $service->slug).'</loc>', false)
     );
+
+    ProductCatalog::all()->each(
+        fn ($product) => $response->assertSee('<loc>'.route('products.show', $product->slug).'</loc>', false)
+    );
+
+    $response->assertDontSee('/services/branding');
 });
 
 test('robots.txt blocks crawlers outside production and points to the sitemap in production', function () {

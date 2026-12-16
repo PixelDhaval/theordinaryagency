@@ -22,17 +22,17 @@ test('work search matches titles and clients', function () {
 });
 
 test('work can be filtered by discipline', function () {
-    $branding = Project::factory()->inDiscipline('Branding')->create();
-    $packaging = Project::factory()->inDiscipline('Packaging Design')->create();
+    $website = Project::factory()->inDiscipline('Website Development')->create();
+    $crm = Project::factory()->inDiscipline('CRM Development')->create();
 
-    $this->get(route('work', ['discipline' => 'packaging-design']))
+    $this->get(route('work', ['discipline' => 'crm-development']))
         ->assertOk()
-        ->assertSee($packaging->title)
-        ->assertDontSee($branding->title);
+        ->assertSee($crm->title)
+        ->assertDontSee($website->title);
 });
 
 test('an unknown discipline filter is ignored', function () {
-    $project = Project::factory()->inDiscipline('Branding')->create();
+    $project = Project::factory()->inDiscipline('Website Development')->create();
 
     $this->get(route('work', ['discipline' => 'not-a-discipline']))
         ->assertOk()
@@ -40,14 +40,14 @@ test('an unknown discipline filter is ignored', function () {
 });
 
 test('work is paginated eight per page and keeps the filter in page links', function () {
-    Project::factory()->count(9)->inDiscipline('Branding')->create();
+    Project::factory()->count(9)->inDiscipline('SEO')->create();
 
-    $this->get(route('work', ['discipline' => 'branding']))
+    $this->get(route('work', ['discipline' => 'seo']))
         ->assertOk()
         ->assertSee('Showing 1–8 of 9')
-        ->assertSee('discipline=branding&amp;page=2', false);
+        ->assertSee('discipline=seo&amp;page=2', false);
 
-    $this->get(route('work', ['discipline' => 'branding', 'page' => 2]))
+    $this->get(route('work', ['discipline' => 'seo', 'page' => 2]))
         ->assertOk()
         ->assertSee('Showing 9–9 of 9');
 });

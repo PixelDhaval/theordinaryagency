@@ -1,3 +1,9 @@
+> **Superseded targeting (2026-12-08 repositioning).** The studio moved from branding/design services to web, software and SEO services plus its own products (FinZero, The Vow Theory). The analysis below is kept for history; current targets are:
+> - **Primary keyword:** (brand) contact
+> - **Title:** Contact Us | Book a Call | The Ordinary Agency
+> - **Notes:** service dropdown lists 7 services + 2 products
+> - Full strategy, keyword map and E-E-A-T review: `seo/` (gitignored working folder) and `content/pages/contact.md`.
+
 ## Content Brief: contact design agency
 
 ### Search Intent

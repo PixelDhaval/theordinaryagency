@@ -1,6 +1,11 @@
 import { gsap, SplitText, reduceMotion } from '../lib/gsap';
 
-const once = (trigger, start = 'top 88%') => ({ trigger, start, once: true });
+/**
+ * Plays the first time the trigger enters and never reverses. Deliberately not `once: true`: that kills the
+ * trigger the moment it fires, and on a mid-page reload those kills happen inside ScrollTrigger's first refresh,
+ * shrinking its trigger list mid-loop ("Cannot read properties of undefined (reading 'end')").
+ */
+const once = (trigger, start = 'top 88%') => ({ trigger, start, toggleActions: 'play none none none' });
 
 /** Masked line-by-line headline reveals. Re-splits on resize/font load via autoSplit. */
 function initSplitLines() {

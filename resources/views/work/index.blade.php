@@ -21,8 +21,8 @@
     ];
 @endphp
 
-@section('title', 'Our Work | Branding, Packaging & UI/UX Case Studies'.($projects->currentPage() > 1 ? ' - Page '.$projects->currentPage() : ''))
-@section('description', 'Branding, packaging, pitch deck, social, brochure, and UI/UX projects - see the work and the thinking behind it, then start your own.')
+@section('title', 'Our Work | Website, Software & SEO Case Studies'.($projects->currentPage() > 1 ? ' - Page '.$projects->currentPage() : ''))
+@section('description', 'Websites, online stores, CRMs, ERPs, SaaS and SEO projects - see the work and the thinking behind it, then start your own.')
 @section('canonical', request()->fullUrlWithoutQuery(['q']))
 @if ($search !== '')
     @section('robots', 'noindex, follow')
@@ -36,7 +36,7 @@
     <x-page-header
         :breadcrumbs="[['label' => 'Work']]"
         eyebrow="Work"
-        intro="A selection of projects across branding, packaging, pitch decks, social media, brochures, and UI/UX."
+        intro="A selection of projects across websites, e-commerce, business software and SEO."
     >
         Our <span class="accent">work</span>
     </x-page-header>
@@ -64,8 +64,37 @@
             @endif
 
             @if ($projects->isNotEmpty())
-                <div class="mt-16 grid grid-cols-1 gap-x-10 gap-y-20 md:grid-cols-2">
-                    @foreach ($projects as $project)
+                @if ($leadProject)
+                    <article class="group mt-16">
+                        <a href="{{ route('work.show', $leadProject->slug) }}" data-cursor="View" class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+                            <div data-clip-reveal class="relative aspect-[16/10] overflow-hidden bg-ink/5 lg:col-span-8">
+                                <img src="{{ $leadProject->cover_url }}" alt="{{ $leadProject->title }} - {{ $leadProject->discipline }} for {{ $leadProject->client }}" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-expo group-hover:scale-105">
+                                <span class="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1.5 text-eyebrow uppercase tracking-[0.2em] text-ink backdrop-blur-sm">Featured</span>
+                            </div>
+                            <div class="lg:col-span-4">
+                                <p data-reveal class="text-eyebrow uppercase tracking-[0.25em] text-fg-muted">{{ collect([$leadProject->discipline, $leadProject->industry])->filter()->implode(' · ') }}</p>
+                                <h2 data-split-lines class="mt-6 text-h1 font-medium leading-[1] tracking-[-0.035em]">
+                                    <span class="link-line">{{ $leadProject->title }}</span>
+                                </h2>
+                                <p data-reveal class="mt-6 text-fg-muted"><span class="text-ink">{{ $leadProject->client }}</span> - {{ $leadProject->summary }}</p>
+                                @if ($leadProject->results)
+                                    <dl data-reveal class="mt-8 grid grid-cols-2 gap-6 border-t border-border pt-6">
+                                        @foreach (array_slice($leadProject->results, 0, 2) as $result)
+                                            <div class="flex flex-col-reverse">
+                                                <dt class="mt-2 text-sm text-fg-muted">{{ $result['label'] }}</dt>
+                                                <dd class="text-h1 font-medium leading-none tracking-[-0.04em] tabular-nums">{{ $result['value'] }}</dd>
+                                            </div>
+                                        @endforeach
+                                    </dl>
+                                @endif
+                                <span data-reveal class="link-line mt-8 inline-flex text-sm">Read the case study <x-phosphor-arrow-up-right-thin class="size-4" aria-hidden="true" /></span>
+                            </div>
+                        </a>
+                    </article>
+                @endif
+
+                <div @class(['grid grid-cols-1 gap-x-10 gap-y-20 md:grid-cols-2', 'mt-16' => ! $leadProject, 'mt-28 border-t border-border pt-16 sm:mt-40' => $leadProject])>
+                    @foreach ($gridProjects as $project)
                         <div @class(['md:mt-32' => $loop->even])>
                             <x-work-card :project="$project" :aspect="$loop->even ? 'aspect-[4/3]' : 'aspect-[4/5]'" />
                         </div>

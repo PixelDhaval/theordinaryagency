@@ -1,46 +1,38 @@
 <!--
-Meta Title: Our Process | How We Work | The Ordinary Agency
-Meta Description: From discovery to delivery - see exactly how a project with us works, step by step, before you book a call.
+Meta Title: Our Process | How We Build | The Ordinary Agency
+Meta Description: From discovery to launch and support: see exactly how a website, software or SEO project with us runs, step by step, before you book a call.
 URL: /process
 -->
 
 # How we work
 
-The same four-step process runs under every project - branding, packaging, pitch decks, social, brochures, UI/UX. What changes is what happens inside each step.
+The same four-step process runs under every project, from a website, an online store, a CRM or ERP or a SaaS product to an SEO engagement. What changes is what happens inside each step.
 
 ---
 
 ## 1. Discovery
+We start with your goals, users and constraints. For a website, that means your audience and the pages that already bring in traffic. For a CRM or ERP, it means sitting with the people who'll use it every day. For SaaS, it means agreeing the smallest version worth launching.
 
-We start by understanding your goals, audience, and the scope of what you need. For branding, that means your positioning and story. For UI/UX, it means your users and their flows. For packaging, it means your product and where it'll be seen.
+## 2. Design
+We plan the structure (sitemap, data model or user flows), then design the key screens. You review the plan and the designs before anything is built, so changes are cheap.
 
-## 2. Concept
+## 3. Build
+We develop in short cycles and share working builds you can click through, not just status updates. Testing, integrations and SEO foundations happen during the build, not after it.
 
-We explore a small number of strong directions rather than dozens of weak ones - so your feedback at this stage is focused and useful, not overwhelming.
-
-## 3. Design & Refinement
-
-We build out the chosen direction in full and refine it based on your feedback. This is where most of the back-and-forth happens, and where the work gets sharp.
-
-## 4. Delivery & Handoff
-
-You receive final files, guidelines, or documentation - whatever's needed to put the work to use. Packaging projects get production-ready files; UI/UX projects get developer handoff; branding projects get a guidelines document.
+## 4. Launch & support
+We deploy, migrate data, set up redirects and monitoring, and walk your team through everything. After launch we stay on for fixes, improvements and the next phase.
 
 ---
 
 ## What we need from you
 
-- A clear sense of your goals and audience
-- Any existing brand assets, if you have them
-- Timely feedback during review rounds - this is the biggest factor in keeping a project on schedule
+- A clear sense of your goals and who the product is for
+- Access to existing systems, data and accounts we'll be working with
+- A single decision-maker for approvals
+- Timely feedback during reviews. This is the biggest factor in keeping a project on schedule.
 
 ---
 
 ## How long does it take?
 
-Timelines vary by service - see each **[service page](/services)** for specifics, or ask directly on a call.
-
----
-
-**[See the process in action →](/work)**
-**[Book a call →](/contact)**
+Timelines depend on scope. We agree a schedule with milestones after discovery. See each **[service page](/services)** for what drives the timeline, or ask on a call.

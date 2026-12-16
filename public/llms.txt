@@ -1,0 +1,28 @@
+# The Ordinary Agency
+
+> A web and software development studio. We design and build websites, CMS websites, e-commerce stores, custom CRMs, ERPs and SaaS platforms, and run developer-led SEO. India-first, working with clients worldwide. We also build our own products: FinZero and The Vow Theory.
+
+## Services
+
+### Websites & Commerce
+- [Website Development](https://theordinaryagency.com/services/website-development): custom, fast, search-ready websites built on code the client owns.
+- [CMS Website Development](https://theordinaryagency.com/services/cms-website-development): WordPress, custom Laravel admin or headless CMS sites a team can edit without a developer.
+- [E-commerce Development](https://theordinaryagency.com/services/ecommerce-development): Shopify, WooCommerce or custom stores set up for Indian payments, GST and shipping.
+
+### Business Software
+- [CRM Development](https://theordinaryagency.com/services/crm-development): custom CRM built around a team's sales process, with no per-seat fees.
+- [ERP Development](https://theordinaryagency.com/services/erp-development): custom ERP rolled out one module at a time.
+- [SaaS Development](https://theordinaryagency.com/services/saas-development): MVP scoping to a multi-tenant, billable platform.
+
+### Growth
+- [SEO](https://theordinaryagency.com/services/seo): technical SEO fixed in code, content strategy and AI search readiness. No ranking guarantees.
+
+## Products
+- [FinZero](https://theordinaryagency.com/products/finzero): GST billing, accounting, stock, banking, TDS and payroll for Indian businesses. 14-day free trial. Product site: https://finzero.theordinaryagency.com
+- [The Vow Theory](https://theordinaryagency.com/products/the-vow-theory): digital wedding invitation and wedding website builder.
+
+## Company
+- [About](https://theordinaryagency.com/about)
+- [Process](https://theordinaryagency.com/process)
+- [Work](https://theordinaryagency.com/work)
+- [Contact](https://theordinaryagency.com/contact)

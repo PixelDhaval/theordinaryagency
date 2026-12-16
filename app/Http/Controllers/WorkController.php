@@ -24,6 +24,8 @@ class WorkController extends Controller
         // Only allow-listed discipline slugs reach the query; anything else is ignored.
         $activeDiscipline = $disciplines->get($request->string('discipline')->toString());
 
+        $isFiltered = $search !== '' || $activeDiscipline !== null;
+
         $projects = Project::published()
             ->search($search)
             ->when($activeDiscipline, fn ($query, string $discipline) => $query->where('discipline', $discipline))
@@ -31,8 +33,14 @@ class WorkController extends Controller
             ->paginate(self::PER_PAGE)
             ->withQueryString();
 
+        $leadProject = ! $isFiltered && $projects->onFirstPage()
+            ? $projects->getCollection()->first(fn (Project $project): bool => $project->is_featured)
+            : null;
+
         return view('work.index', [
             'projects' => $projects,
+            'leadProject' => $leadProject,
+            'gridProjects' => $leadProject ? $projects->getCollection()->reject(fn (Project $project): bool => $project->is($leadProject))->values() : $projects->getCollection(),
             'disciplines' => $disciplines,
             'search' => $search,
             'activeDiscipline' => $activeDiscipline,
@@ -50,6 +58,10 @@ class WorkController extends Controller
         return view('work.show', [
             'project' => $project,
             'nextProject' => $nextSlug ? Project::published()->where('slug', $nextSlug)->first() : null,
+            'relatedProjects' => Project::relatedTo($project)
+                ->when($nextSlug, fn ($query, string $slug) => $query->where('slug', '!=', $slug))
+                ->take(2)
+                ->get(),
         ]);
     }
 }

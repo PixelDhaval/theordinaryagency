@@ -1,30 +1,42 @@
 <!--
-Meta Title: About Us | The Ordinary Agency Design Studio
-Meta Description: Meet the studio behind the work - our story, our approach to minimal, elegant design, and the people doing it. See our process and get in touch.
+Meta Title: About Us | Web & Software Studio | The Ordinary Agency
+Meta Description: The studio behind the websites, software and products: how we think about building things, what we make, and the products we run ourselves.
 URL: /about
 -->
 
-# About [The Ordinary Agency]
+# About The Ordinary Agency
 
-*[Replace this section with your real founding story: why the studio was started, what problem it was built to solve, and any specific moment or realization that led to it. Keep it concrete and specific - avoid generic mission language like "we're passionate about great design."]*
+*[Owner to supply: the founding story (why the studio started, how it moved from design into development), founding year and city. Keep it concrete. This is the highest-priority E-E-A-T gap on the site.]*
 
 ---
 
-## How we think about design
+## How we think about building
 
-Minimal doesn't mean empty - it means nothing is on the page (or the package, the deck, the screen) that isn't earning its place. We'd rather spend time removing what doesn't matter than adding what might. That's the standard we hold every branding, packaging, pitch deck, social, brochure, and UI/UX project to.
+Simple doesn't mean basic. It means nothing in the product is there unless it earns its place. That applies to a homepage, a checkout, a CRM screen or an ERP report. We'd rather spend time removing what doesn't matter than adding what might, because every extra feature is something to load, learn and maintain.
+
+---
+
+## Design and engineering under one roof
+
+We started in design and grew into development, so the people who design your product sit with the people who build it. Nothing gets lost in the handover, because there isn't one.
+
+---
+
+## What we do
+
+(Service list: renders from the service catalogue, grouped by segment.)
+
+---
+
+## Our products
+
+We build our own software: **[FinZero](/products/finzero)** and **[The Vow Theory](/products/the-vow-theory)**.
 
 ---
 
 ## The team
 
-*[Add real names, roles, and photos of founders/team members here. Keep bios short and specific to their actual expertise - skip generic "creative genius" language.]*
-
----
-
-## See it in action
-
-Curious what this looks like in practice? **[See our work →](/work)** or **[read about our process →](/process)**.
+*[Owner to supply: names, roles, photos and short, specific bios: stack, years building, notable projects. Link LinkedIn/GitHub profiles.]*
 
 ---
 

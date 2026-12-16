@@ -1,13 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'Design Services | Branding, Packaging, UI/UX & More')
-@section('description', 'Branding, packaging, pitch decks, social media design, brochures, and UI/UX - explore every design service this studio offers and find the right fit.')
+@section('title', 'Web, Software & SEO Services | The Ordinary Agency')
+@section('description', 'Website, CMS and e-commerce development, custom CRM, ERP and SaaS, plus developer-led SEO. Explore every service and find the right fit for you.')
 
 @php
+    $segments = \App\Support\ServiceCatalog::segments();
+
     $pageSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'CollectionPage',
-        'name' => 'Design services',
+        'name' => 'Web, software & SEO services',
         'url' => route('services'),
         'mainEntity' => [
             '@type' => 'ItemList',
@@ -29,9 +31,9 @@
     <x-page-header
         :breadcrumbs="[['label' => 'Services']]"
         eyebrow="Services"
-        intro="We offer design services across six disciplines - branding, packaging, pitch decks, social media, brochures, and UI/UX - so you can bring one project, or every brand touchpoint, to a single studio."
+        intro="We design and build across three areas: websites and commerce to get you online and selling, business software to run the company, and growth to get you found. Bring one project, or the whole stack, to a single studio."
     >
-        Design <span class="accent">services</span>
+        Web, software &amp; <span class="accent">SEO services</span>
     </x-page-header>
 
     {{-- Which service do you need? --}}
@@ -62,36 +64,61 @@
         </div>
     </section>
 
-    {{-- The six services --}}
-    <section class="bg-paper px-5 pb-28 text-ink sm:px-10 sm:pb-40">
-        <x-eyebrow number="02" class="border-t border-border pt-16 text-fg-muted" data-reveal>Six disciplines</x-eyebrow>
+    {{-- The three segments --}}
+    @foreach (\App\Support\ServiceCatalog::bySegment() as $segmentKey => $segmentServices)
+        <section @class(['px-5 py-28 sm:px-10 sm:py-40', 'bg-ink text-paper' => $loop->even, 'bg-paper text-ink' => $loop->odd]) aria-labelledby="segment-{{ $segmentKey }}">
+            <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                <div>
+                    <x-eyebrow :number="'0'.($loop->iteration + 1)" :class="Arr::toCssClasses(['text-fg-muted-inverse' => $loop->even, 'text-fg-muted' => $loop->odd])" data-reveal>Segment</x-eyebrow>
+                    <h2 id="segment-{{ $segmentKey }}" data-split-lines class="mt-8 text-h1 font-medium leading-[1] tracking-[-0.035em]">{{ $segments[$segmentKey]['name'] }}</h2>
+                </div>
+                <p data-reveal @class(['max-w-sm', 'text-fg-muted-inverse' => $loop->even, 'text-fg-muted' => $loop->odd])>{{ $segments[$segmentKey]['description'] }}</p>
+            </div>
 
-        <div class="mt-16 space-y-24 sm:space-y-32">
-            @foreach ($services as $service)
-                <article class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
-                    <a href="{{ route('services.show', $service->slug) }}" data-cursor="View" @class(['block lg:col-span-6', 'lg:order-last lg:col-start-7' => $loop->even])>
-                        <div data-clip-reveal class="relative aspect-[4/3] overflow-hidden bg-ink/5">
-                            <img src="{{ asset($service->image) }}" alt="" loading="lazy" class="h-full w-full object-cover">
-                        </div>
-                    </a>
-                    <div @class(['lg:col-span-5', 'lg:col-start-8' => $loop->odd])>
-                        <span data-reveal class="block font-display text-[clamp(3rem,6vw,5rem)] font-light leading-none text-fg-muted">0{{ $loop->iteration }}</span>
-                        <h2 data-split-lines class="mt-6 text-h1 font-medium leading-[1] tracking-[-0.035em]">{{ $service->name }}</h2>
-                        <p data-reveal class="mt-6 text-fg-muted">{{ $service->hub_summary }}</p>
-                        <ul data-reveal class="mt-8 border-t border-border">
+            <div class="mt-16 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 xl:grid-cols-3">
+                @foreach ($segmentServices as $service)
+                    <article @class(['flex flex-col border-t pt-8', 'border-border-inverse' => $loop->parent->even, 'border-border' => $loop->parent->odd])>
+                        <h3 class="text-h2 font-medium tracking-[-0.03em]">
+                            <a href="{{ route('services.show', $service->slug) }}" class="hover:opacity-70">{{ $service->name }}</a>
+                        </h3>
+                        <p data-reveal @class(['mt-5', 'text-fg-muted-inverse' => $loop->parent->even, 'text-fg-muted' => $loop->parent->odd])>{{ $service->hub_summary }}</p>
+                        <ul data-reveal class="mt-8">
                             @foreach ($service->hub_points as $point)
-                                <li class="flex items-center gap-3 border-b border-border py-3 text-sm">
-                                    <x-phosphor-plus-thin class="size-4 shrink-0 text-fg-muted" aria-hidden="true" />
+                                <li @class(['flex items-center gap-3 border-b py-3 text-sm', 'border-border-inverse' => $loop->parent->parent->even, 'border-border' => $loop->parent->parent->odd])>
+                                    <x-phosphor-plus-thin :class="Arr::toCssClasses(['size-4 shrink-0', 'text-fg-muted-inverse' => $loop->parent->parent->even, 'text-fg-muted' => $loop->parent->parent->odd])" aria-hidden="true" />
                                     {{ $point }}
                                 </li>
                             @endforeach
                         </ul>
-                        <a data-reveal href="{{ route('services.show', $service->slug) }}" class="link-line mt-8 inline-flex text-sm">
-                            Explore {{ Str::of($service->name)->lower()->finish(' design') }} <x-phosphor-arrow-up-right-thin class="size-4" aria-hidden="true" />
+                        <a data-reveal href="{{ route('services.show', $service->slug) }}" class="link-line mt-8 inline-flex self-start text-sm">
+                            Explore {{ Str::lower($service->name) }} <x-phosphor-arrow-up-right-thin class="size-4" aria-hidden="true" />
                         </a>
-                    </div>
-                </article>
-            @endforeach
+                    </article>
+                @endforeach
+            </div>
+        </section>
+    @endforeach
+
+    {{-- Products teaser --}}
+    <section class="bg-paper px-5 py-28 text-ink sm:px-10 sm:py-40">
+        <div class="grid grid-cols-1 gap-12 border-t border-border pt-16 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+                <x-eyebrow class="text-fg-muted" data-reveal>Our products</x-eyebrow>
+                <h2 data-split-lines class="mt-8 text-h2 font-medium leading-[1.05] tracking-[-0.03em]">We build <span class="accent">our own software, too.</span></h2>
+            </div>
+            <ul class="lg:col-span-6 lg:col-start-7">
+                @foreach (\App\Support\ProductCatalog::all() as $product)
+                    <li data-reveal class="border-b border-border first:border-t">
+                        <a href="{{ route('products.show', $product->slug) }}" class="group grid grid-cols-1 gap-2 py-6 sm:grid-cols-2 sm:items-center">
+                            <span class="flex items-center justify-between gap-4 text-h3 font-medium tracking-[-0.03em]">{{ $product->name }}</span>
+                            <span class="flex items-center justify-between gap-4 text-fg-muted">
+                                {{ $product->category }}
+                                <x-phosphor-arrow-right-thin class="size-5 shrink-0 text-ink transition-transform duration-500 ease-expo group-hover:translate-x-1" aria-hidden="true" />
+                            </span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
         </div>
     </section>
 

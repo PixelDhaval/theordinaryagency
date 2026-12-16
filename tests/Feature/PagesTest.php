@@ -2,6 +2,7 @@
 
 use App\Models\Post;
 use App\Models\Project;
+use App\Support\ProductCatalog;
 use App\Support\ServiceCatalog;
 
 beforeEach(function () {
@@ -13,11 +14,13 @@ test('static pages render with their meta title', function (string $route, strin
         ->assertOk()
         ->assertSee('<title>'.e($title).'</title>', false);
 })->with([
-    'about' => ['about', 'About Us | The Ordinary Agency Design Studio'],
-    'services' => ['services', 'Design Services | Branding, Packaging, UI/UX & More'],
-    'work' => ['work', 'Our Work | Branding, Packaging & UI/UX Case Studies'],
-    'process' => ['process', 'Our Process | How We Work | The Ordinary Agency'],
-    'journal' => ['journal', 'Journal | Design Insights from The Ordinary Agency'],
+    'home' => ['home', 'Web & Software Development Company | The Ordinary Agency'],
+    'about' => ['about', 'About Us | Web & Software Studio | The Ordinary Agency'],
+    'services' => ['services', 'Web, Software & SEO Services | The Ordinary Agency'],
+    'products' => ['products', 'Our Products: FinZero & The Vow Theory | The Ordinary Agency'],
+    'work' => ['work', 'Our Work | Website, Software & SEO Case Studies'],
+    'process' => ['process', 'Our Process | How We Build | The Ordinary Agency'],
+    'journal' => ['journal', 'Journal | Web, Software & SEO Notes | The Ordinary Agency'],
     'contact' => ['contact', 'Contact Us | Book a Call | The Ordinary Agency'],
 ]);
 
@@ -31,13 +34,60 @@ test('every service page renders its own copy', function () {
 });
 
 test('service pages list published work in that discipline', function () {
-    $branding = Project::factory()->inDiscipline('Branding')->create();
-    $packaging = Project::factory()->inDiscipline('Packaging Design')->create();
+    $crm = Project::factory()->inDiscipline('CRM Development')->create();
+    $erp = Project::factory()->inDiscipline('ERP Development')->create();
 
-    $this->get(route('services.show', 'branding'))
+    $this->get(route('services.show', 'crm-development'))
         ->assertOk()
-        ->assertSee($branding->title)
-        ->assertDontSee($packaging->title);
+        ->assertSee($crm->title)
+        ->assertDontSee($erp->title);
+});
+
+test('services are grouped into their segments on the hub and link to every service page', function () {
+    $response = $this->get(route('services'))->assertOk();
+
+    collect(ServiceCatalog::segments())->each(fn (array $segment) => $response->assertSee($segment['name']));
+    ServiceCatalog::all()->each(fn ($service) => $response->assertSee(route('services.show', $service->slug)));
+});
+
+test('retired design service urls permanently redirect to the new structure', function (string $from, string $to) {
+    $this->get($from)->assertMovedPermanently()->assertRedirect($to);
+})->with([
+    'branding' => ['/services/branding', '/services'],
+    'packaging' => ['/services/packaging-design', '/services'],
+    'ui/ux' => ['/services/ui-ux-design', '/services/website-development'],
+]);
+
+test('every product page renders its copy and software schema', function () {
+    ProductCatalog::all()->each(function ($product) {
+        $this->get(route('products.show', $product->slug))
+            ->assertOk()
+            ->assertSee('<title>'.e($product->meta_title).'</title>', false)
+            ->assertSee($product->intro)
+            ->assertSee('"@type":"SoftwareApplication"', false)
+            ->assertSee(route('contact', ['service' => $product->name]), false);
+    });
+});
+
+test('finzero has its own page with product screenshots and links to the live product', function () {
+    $this->get(route('products.show', 'finzero'))
+        ->assertOk()
+        ->assertSee(asset('img/products/finzero/logo.svg'))
+        ->assertSee(asset('img/products/finzero/dashboard-dark.webp'))
+        ->assertSee('Switch from Tally')
+        ->assertSee('href="https://finzero.theordinaryagency.com/app/register"', false)
+        ->assertDontSee('₹799')
+        ->assertDontSee('priceCurrency');
+
+    $this->get(route('products.show', 'the-vow-theory'))
+        ->assertOk()
+        ->assertDontSee('img/products/finzero');
+});
+
+test('the products grid uses the finzero dashboard as its thumbnail', function () {
+    $this->get(route('products'))
+        ->assertOk()
+        ->assertSee(asset('img/products/finzero/dashboard-dark.webp'));
 });
 
 test('unknown slugs return the custom 404 page', function (string $url) {
@@ -47,6 +97,7 @@ test('unknown slugs return the custom 404 page', function (string $url) {
         ->assertSee('<meta name="robots" content="noindex, follow">', false);
 })->with([
     'service' => '/services/not-a-service',
+    'product' => '/products/not-a-product',
     'project' => '/work/not-a-project',
     'post' => '/journal/not-a-post',
     'page' => '/definitely-not-a-page',

@@ -1,6 +1,3 @@
-@php
-    $footerServices = ['Branding', 'Packaging Design', 'Pitch Deck Design', 'Social Media Design', 'Brochure Design', 'UI/UX Design'];
-@endphp
 <footer class="relative overflow-hidden bg-ink text-paper" data-footer>
     <div class="px-5 pt-24 sm:px-10 sm:pt-32">
         <div class="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12">
@@ -23,7 +20,7 @@
                 @endif
             </div>
 
-            <nav class="md:col-span-2 md:col-start-8" aria-label="Footer">
+            <nav class="md:col-span-2 md:col-start-6" aria-label="Footer">
                 <p class="text-eyebrow uppercase tracking-[0.25em] text-fg-muted-inverse">Sitemap</p>
                 <ul class="mt-5 space-y-2.5 text-sm">
                     <li><a href="{{ route('home') }}" class="link-line">Home</a></li>
@@ -36,8 +33,17 @@
             <div class="md:col-span-3">
                 <p class="text-eyebrow uppercase tracking-[0.25em] text-fg-muted-inverse">Services</p>
                 <ul class="mt-5 space-y-2.5 text-sm">
-                    @foreach ($footerServices as $service)
-                        <li><a href="{{ route('services') }}" class="link-line">{{ $service }}</a></li>
+                    @foreach (\App\Support\ServiceCatalog::all() as $service)
+                        <li><a href="{{ route('services.show', $service->slug) }}" class="link-line">{{ $service->name }}</a></li>
+                    @endforeach
+                </ul>
+            </div>
+
+            <div class="md:col-span-2">
+                <p class="text-eyebrow uppercase tracking-[0.25em] text-fg-muted-inverse">Products</p>
+                <ul class="mt-5 space-y-2.5 text-sm">
+                    @foreach (\App\Support\ProductCatalog::all() as $product)
+                        <li><a href="{{ route('products.show', $product->slug) }}" class="link-line">{{ $product->name }}</a></li>
                     @endforeach
                 </ul>
             </div>

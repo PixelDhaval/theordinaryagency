@@ -3,9 +3,11 @@
 use App\Http\Controllers\ContactSubmissionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JournalController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\WorkController;
+use App\Support\ServiceCatalog;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -17,8 +19,15 @@ Route::post('/contact', [ContactSubmissionController::class, 'store'])
     ->middleware('throttle:contact')
     ->name('contact.store');
 
+foreach (ServiceCatalog::retiredSlugs() as $retiredSlug => $destination) {
+    Route::permanentRedirect('/services/'.$retiredSlug, $destination);
+}
+
 Route::get('/services', [ServiceController::class, 'index'])->name('services');
 Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
+
+Route::get('/products', [ProductController::class, 'index'])->name('products');
+Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
 
 Route::get('/work', [WorkController::class, 'index'])->name('work');
 Route::get('/work/{slug}', [WorkController::class, 'show'])->name('work.show');

@@ -1,63 +1,67 @@
 <!--
-Meta Title: Branding & Design Agency | The Ordinary Agency
-Meta Description: A branding and design studio for packaging, pitch decks, social, brochures, and UI/UX. See the work, then book a call to start your project.
+Meta Title: Web & Software Development Company | The Ordinary Agency
+Meta Description: Websites, online stores, CRMs, ERPs, SaaS and SEO, designed and built in-house by one studio. See what we build, then book a call to start.
 URL: /
 -->
 
-# Branding and design agency for brands that want to stand out
+# Websites and software, designed and built to work
 
-A design studio that handles branding, packaging, pitch decks, social media, brochures, and UI/UX - all under one roof, all built with the same care.
+The Ordinary Agency is a web and software development studio. We design and build websites, online stores, CRMs, ERPs and SaaS platforms, and make sure people can find them. One team, from the first sketch to the last line of code.
 
 **[Book a call →](/contact)**
 
 ---
 
+## Design and engineering, not one or the other
+
+Most businesses end up with two teams: one that designs and one that builds, and something gets lost in between. We do both. We keep things simple because simple software is easier to use, faster to load and cheaper to maintain. Every project starts with what the business actually needs, then we build the smallest, clearest version of it.
+
+---
+
 ## What we do
 
-- **[Branding](/services/branding)** - identity, strategy, and visual systems that hold up everywhere your brand shows up.
-- **[Packaging Design](/services/packaging-design)** - shelf-ready packaging, from concept to print-ready files.
-- **[Pitch Deck Design](/services/pitch-deck-design)** - investor-ready decks that are clear, not cluttered.
-- **[Social Media Design](/services/social-media-design)** - on-brand templates and graphics for every platform you post on.
-- **[Brochure Design](/services/brochure-design)** - print and digital collateral that keeps selling after you leave the room.
-- **[UI/UX Design](/services/ui-ux-design)** - research-led, carefully designed digital products.
+### Websites & Commerce
+- **[Website Development](/services/website-development)**: fast, search-ready websites built on code you own.
+- **[CMS Website Development](/services/cms-website-development)**: sites your team can update without a developer.
+- **[E-commerce Development](/services/ecommerce-development)**: Shopify, WooCommerce or custom stores built for Indian payments and GST.
+
+### Business Software
+- **[CRM Development](/services/crm-development)**: leads, pipeline and follow-ups, built around how you sell.
+- **[ERP Development](/services/erp-development)**: inventory, production and accounts, rolled out one module at a time.
+- **[SaaS Development](/services/saas-development)**: from MVP scope to a billable, multi-tenant platform.
+
+### Growth
+- **[SEO](/services/seo)**: technical fixes shipped in code, content that answers real questions.
+
+---
+
+## Our products
+
+We build our own software, too.
+- **[FinZero](/products/finzero)**: accounting and invoicing software.
+- **[The Vow Theory](/products/the-vow-theory)**: digital wedding invitations and wedding websites.
 
 ---
 
 ## Recent work
 
-*[Add 3–6 of your strongest case studies here as visual thumbnails, each linking to its own `/work/{slug}` page. Caption each with the client/project name and discipline - e.g. "Nordic & Co - Brand Identity." Launch this section only once real case studies exist.]*
-
-**[See all our work →](/work)**
-
----
-
-## Design that's considered, not crowded
-
-We keep things minimal because clarity sells better than clutter. Every project starts with understanding what a brand actually needs to say - then we design the smallest, clearest version of that. No unnecessary decoration, no filler pages, no generic templates.
-
-That's true of the work we make for clients, and it's true of how we work with them.
+*[Conditional: renders from published projects in /admin.]*
 
 ---
 
 ## How we work
 
-1. **Discovery** - we learn your goals, audience, and constraints.
-2. **Concept** - we explore directions before committing to one.
-3. **Design & Refinement** - we build it out and refine with your feedback.
-4. **Delivery** - you get final files, guidelines, and support.
+1. **Discovery.** We learn your goals, users and constraints.
+2. **Design.** We plan the structure and design the key screens.
+3. **Build.** We develop, test and integrate, sharing working builds as we go.
+4. **Launch & support.** We go live, hand over, and keep improving.
 
 **[See our full process →](/process)**
 
 ---
 
-## Clients
-
-*[Add real client logos and/or 1–2 short, attributable testimonials here once available. Omit this section entirely until you have genuine, permissioned examples - don't use placeholder logos or invented quotes.]*
-
----
-
 ## Have a project in mind?
 
-Tell us what you're working on. We'll figure out the right service - or combination of services - together.
+Tell us what you're building. We'll work out the right service, or combination of services, together.
 
 **[Book a call →](/contact)**

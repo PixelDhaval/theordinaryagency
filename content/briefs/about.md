@@ -1,3 +1,9 @@
+> **Superseded targeting (2026-12-08 repositioning).** The studio moved from branding/design services to web, software and SEO services plus its own products (FinZero, The Vow Theory). The analysis below is kept for history; current targets are:
+> - **Primary keyword:** (brand) about The Ordinary Agency
+> - **Title:** About Us | Web & Software Studio | The Ordinary Agency
+> - **Notes:** founder/team names are the top E-E-A-T gap
+> - Full strategy, keyword map and E-E-A-T review: `seo/` (gitignored working folder) and `content/pages/about.md`.
+
 ## Content Brief: about [agency name] design studio
 
 ### Search Intent

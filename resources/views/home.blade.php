@@ -1,30 +1,25 @@
 @extends('layouts.app')
 
-@section('title', 'Branding & Design Agency | The Ordinary Agency')
-@section('description', 'A branding and design studio for packaging, pitch decks, social, brochures, and UI/UX. See the work, then book a call to start your project.')
+@section('title', 'Web & Software Development Company | The Ordinary Agency')
+@section('description', 'Websites, online stores, CRMs, ERPs, SaaS and SEO, designed and built in-house by one studio. See what we build, then book a call to start.')
 
 @push('head')
     <link rel="preload" as="image" href="{{ asset('img/home/hero-ring.webp') }}" fetchpriority="high">
 @endpush
 
 @php
-    $services = [
-        ['title' => 'Branding', 'image' => 'branding', 'desc' => 'Identity, strategy, and visual systems that hold up everywhere your brand shows up.'],
-        ['title' => 'Packaging Design', 'image' => 'packaging', 'desc' => 'Shelf-ready packaging, from concept to print-ready files.'],
-        ['title' => 'Pitch Deck Design', 'image' => 'pitch-deck', 'desc' => 'Investor-ready decks that are clear, not cluttered.'],
-        ['title' => 'Social Media Design', 'image' => 'social-media', 'desc' => 'On-brand templates and graphics for every platform you post on.'],
-        ['title' => 'Brochure Design', 'image' => 'brochure', 'desc' => 'Print and digital collateral that keeps selling after you leave the room.'],
-        ['title' => 'UI/UX Design', 'image' => 'ui-ux', 'desc' => 'Research-led, carefully designed digital products.'],
-    ];
+    $segments = \App\Support\ServiceCatalog::segments();
+    $services = \App\Support\ServiceCatalog::all();
+    $products = \App\Support\ProductCatalog::all();
 
     $steps = [
-        ['title' => 'Discovery', 'desc' => 'We learn your goals, audience, and constraints.'],
-        ['title' => 'Concept', 'desc' => 'We explore directions before committing to one.'],
-        ['title' => 'Design & Refinement', 'desc' => 'We build it out and refine with your feedback.'],
-        ['title' => 'Delivery', 'desc' => 'You get final files, guidelines, and support.'],
+        ['title' => 'Discovery', 'desc' => 'We learn your goals, users and constraints.'],
+        ['title' => 'Design', 'desc' => 'We plan the structure and design the key screens.'],
+        ['title' => 'Build', 'desc' => 'We develop, test and integrate, sharing working builds as we go.'],
+        ['title' => 'Launch & Support', 'desc' => 'We go live, hand over, and keep improving.'],
     ];
 
-    $marquee = ['Branding', 'Packaging', 'Pitch Decks', 'Social Media', 'Brochures', 'UI/UX'];
+    $marquee = ['Websites', 'CMS', 'E-commerce', 'CRM', 'ERP', 'SaaS', 'SEO'];
 @endphp
 
 @section('content')
@@ -41,14 +36,14 @@
 
         <div class="pointer-events-none relative z-10 flex h-full flex-col justify-between px-5 pb-8 pt-28 text-white mix-blend-difference sm:px-10 sm:pt-32">
             <div class="flex items-start justify-between" data-hero-meta>
-                <x-eyebrow>Branding &amp; design studio</x-eyebrow>
-                <x-eyebrow class="hidden sm:flex">Six disciplines - one roof</x-eyebrow>
+                <x-eyebrow>Web &amp; software studio</x-eyebrow>
+                <x-eyebrow class="hidden sm:flex">Design + engineering - one roof</x-eyebrow>
             </div>
 
             <h1 data-hero-title class="text-display font-medium leading-[0.92] tracking-[-0.045em]">
-                <span class="line-mask block"><span data-hero-line class="block">Branding and design</span></span>
-                <span class="line-mask block"><span data-hero-line class="block md:pl-[14vw]">agency for brands</span></span>
-                <span class="line-mask block"><span data-hero-line class="block md:text-right">that want to <span class="accent">stand out</span></span></span>
+                <span class="line-mask block"><span data-hero-line class="block">Websites and software,</span></span>
+                <span class="line-mask block"><span data-hero-line class="block md:pl-[14vw]">designed and built</span></span>
+                <span class="line-mask block"><span data-hero-line class="block md:text-right">to <span class="accent">actually work</span></span></span>
             </h1>
 
             <div class="h-20 sm:h-16"></div>
@@ -56,7 +51,7 @@
 
         <div class="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-6 px-5 pb-8 sm:flex-row sm:items-end sm:justify-between sm:px-10" data-hero-foot>
             <p class="max-w-sm text-sm leading-relaxed text-fg-muted">
-                A design studio that handles branding, packaging, pitch decks, social media, brochures, and UI/UX - all under one roof, all built with the same care.
+                The Ordinary Agency is a web and software development studio. We design and build websites, online stores, CRMs, ERPs and SaaS platforms, and make sure people can find them.
             </p>
             <div class="flex items-center gap-6">
                 <button type="button" data-scroll-cue class="group hidden items-center gap-2 text-sm sm:inline-flex" aria-label="Scroll to the next section">
@@ -68,12 +63,12 @@
         </div>
 
         <p data-hero-caption aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-[12vh] z-10 px-5 text-center font-sans text-h1 font-medium leading-[1] tracking-[-0.035em] text-paper opacity-0 sm:px-10">
-            All under one roof, <span class="accent">all built with the same care.</span>
+            One team, <span class="accent">from first sketch to last line of code.</span>
         </p>
     </section>
 
     {{-- ─── Marquee ──────────────────────────────────────────── --}}
-    <section class="overflow-hidden border-y border-border-inverse bg-ink py-8 text-paper sm:py-10" aria-label="Disciplines">
+    <section class="overflow-hidden border-y border-border-inverse bg-ink py-8 text-paper sm:py-10" aria-label="Services">
         <div data-marquee class="marquee-track" aria-hidden="true">
             @for ($i = 0; $i < 2; $i++)
                 <div class="flex shrink-0 items-center">
@@ -84,7 +79,7 @@
                 </div>
             @endfor
         </div>
-        <p class="sr-only">Branding, packaging, pitch decks, social media, brochures, and UI/UX.</p>
+        <p class="sr-only">Websites, CMS, e-commerce, CRM, ERP, SaaS and SEO.</p>
     </section>
 
     {{-- ─── Philosophy ───────────────────────────────────────── --}}
@@ -94,15 +89,15 @@
                 <x-eyebrow number="01" class="text-fg-muted" data-reveal>Philosophy</x-eyebrow>
 
                 <h2 data-split-lines class="mt-10 text-h1 font-medium leading-[1] tracking-[-0.035em]">
-                    Design that’s considered, <span class="accent">not crowded.</span>
+                    Design and engineering, <span class="accent">not one or the other.</span>
                 </h2>
 
                 <p data-scrub-words class="mt-14 max-w-3xl text-h3 leading-[1.4] tracking-[-0.01em]">
-                    We keep things minimal because clarity sells better than clutter. Every project starts with understanding what a brand actually needs to say - then we design the smallest, clearest version of that. No unnecessary decoration, no filler pages, no generic templates.
+                    Most businesses end up with two teams - one that designs and one that builds - and something gets lost in between. We do both. Simple software is easier to use, faster to load and cheaper to maintain, so every project starts with what the business actually needs, then we build the smallest, clearest version of it.
                 </p>
 
                 <p data-reveal class="mt-10 max-w-md text-fg-muted">
-                    That’s true of the work we make for clients, and it’s true of how we work with them.
+                    That’s true of the websites and software we build for clients, and of the products we build for ourselves.
                 </p>
             </div>
 
@@ -124,11 +119,11 @@
             <div>
                 <x-eyebrow number="02" class="text-fg-muted" data-reveal>What we do</x-eyebrow>
                 <h2 data-split-lines class="mt-10 text-h1 font-medium leading-[1] tracking-[-0.035em]">
-                    Six disciplines, <span class="accent">one studio.</span>
+                    Seven services, <span class="accent">three segments.</span>
                 </h2>
             </div>
             <a href="{{ route('services') }}" data-reveal class="link-line self-start text-sm md:self-auto">
-                Explore our design services <x-phosphor-arrow-up-right-thin class="size-4" aria-hidden="true" />
+                Explore all services <x-phosphor-arrow-up-right-thin class="size-4" aria-hidden="true" />
             </a>
         </div>
 
@@ -136,32 +131,69 @@
             @foreach ($services as $index => $service)
                 <li data-service-row class="relative">
                     <span data-row-line class="absolute inset-x-0 top-0 block h-px origin-left bg-border"></span>
-                    <a href="{{ route('services') }}"
+                    <a href="{{ route('services.show', $service->slug) }}"
                        data-service-link
-                       data-service-image="{{ $service['image'] }}"
+                       data-service-image="{{ $service->slug }}"
                        data-cursor="View"
                        class="group grid grid-cols-12 items-center gap-4 py-7 sm:py-9">
                         <span class="col-span-2 text-eyebrow tabular-nums text-fg-muted sm:col-span-1">0{{ $index + 1 }}</span>
-                        <span class="col-span-10 text-[clamp(1.75rem,4.2vw,3.75rem)] font-medium leading-none tracking-[-0.035em] transition-transform duration-700 ease-expo group-hover:translate-x-3 sm:col-span-6 lg:col-span-5">
-                            {{ $service['title'] }}
+                        <span class="col-span-10 sm:col-span-6 lg:col-span-5">
+                            <span class="block text-[clamp(1.75rem,4.2vw,3.75rem)] font-medium leading-none tracking-[-0.035em] transition-transform duration-700 ease-expo group-hover:translate-x-3">{{ $service->name }}</span>
+                            <span class="mt-3 block text-eyebrow uppercase tracking-[0.25em] text-fg-muted">{{ $segments[$service->segment]['name'] }}</span>
                         </span>
-                        <span class="col-span-10 col-start-3 text-sm leading-relaxed text-fg-muted sm:col-span-4 sm:col-start-auto lg:col-span-5">{{ $service['desc'] }}</span>
+                        <span class="col-span-10 col-start-3 text-sm leading-relaxed text-fg-muted sm:col-span-4 sm:col-start-auto lg:col-span-5">{{ $service->summary }}</span>
                         <span class="col-span-12 flex justify-end sm:col-span-1">
                             <span class="flex size-11 items-center justify-center rounded-full border border-border transition-colors duration-500 ease-expo group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
                                 <x-phosphor-arrow-up-right-thin class="size-5 transition-transform duration-500 ease-expo group-hover:rotate-45" aria-hidden="true" />
                             </span>
                         </span>
                     </a>
-                    <img src="{{ asset('img/home/'.$service['image'].'.webp') }}" alt="" loading="lazy" class="mb-6 aspect-[16/10] w-full object-cover lg:hidden">
                 </li>
             @endforeach
             <li class="relative" aria-hidden="true"><span data-row-line class="absolute inset-x-0 top-0 block h-px origin-left bg-border"></span></li>
         </ul>
 
+        {{-- Cursor-following preview: a typographic panel per service (see seo/content/GRAPHICS.md). --}}
         <div data-service-preview class="pointer-events-none absolute left-0 top-0 z-20 hidden aspect-[4/5] w-[22vw] max-w-[340px] overflow-hidden opacity-0 lg:block" aria-hidden="true">
             @foreach ($services as $service)
-                <img src="{{ asset('img/home/'.$service['image'].'.webp') }}" alt="" loading="lazy" data-preview-image="{{ $service['image'] }}" class="absolute inset-0 h-full w-full object-cover opacity-0">
+                <div data-preview-image="{{ $service->slug }}" class="absolute inset-0 flex flex-col justify-between bg-ink p-6 text-paper opacity-0">
+                    <span class="text-eyebrow uppercase tracking-[0.25em] text-fg-muted-inverse">{{ $segments[$service->segment]['name'] }}</span>
+                    <span class="font-display text-[clamp(3.5rem,7vw,6rem)] font-light leading-[0.85]">{{ $service->graphic['word'] }}</span>
+                    <ol class="space-y-1.5 text-sm">
+                        @foreach ($service->graphic['nodes'] as $node)
+                            <li class="flex gap-3 border-t border-border-inverse pt-1.5"><span class="tabular-nums text-fg-muted-inverse">0{{ $loop->iteration }}</span>{{ $node }}</li>
+                        @endforeach
+                    </ol>
+                </div>
             @endforeach
+        </div>
+    </section>
+
+    {{-- ─── Products ─────────────────────────────────────────── --}}
+    <section id="products" class="border-b border-border-inverse bg-ink px-5 py-28 text-paper sm:px-10 sm:py-40">
+        <div class="grid grid-cols-1 gap-16 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+                <x-eyebrow number="03" class="text-fg-muted-inverse" data-reveal>Our products</x-eyebrow>
+                <h2 data-split-lines class="mt-10 text-h1 font-medium leading-[1] tracking-[-0.035em]">
+                    We build our own <span class="accent">software, too.</span>
+                </h2>
+                <p data-reveal class="mt-8 max-w-md text-fg-muted-inverse">
+                    Building our own products keeps us honest about the decisions we help clients make, from onboarding to billing to support.
+                </p>
+            </div>
+            <ul class="lg:col-span-6 lg:col-start-7">
+                @foreach ($products as $product)
+                    <li data-reveal class="border-b border-border-inverse first:border-t">
+                        <a href="{{ route('products.show', $product->slug) }}" class="group flex items-end justify-between gap-6 py-8" data-cursor="View">
+                            <span>
+                                <span class="block font-display text-[clamp(2.5rem,5vw,4.5rem)] font-light leading-none transition-transform duration-700 ease-expo group-hover:translate-x-3">{{ $product->name }}</span>
+                                <span class="mt-3 block text-sm text-fg-muted-inverse">{{ $product->summary }}</span>
+                            </span>
+                            <x-phosphor-arrow-up-right-thin class="size-7 shrink-0 transition-transform duration-500 ease-expo group-hover:rotate-45" aria-hidden="true" />
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
         </div>
     </section>
 
@@ -178,7 +210,7 @@
         <section id="work" class="bg-paper px-5 pb-28 text-ink sm:px-10 sm:pb-40">
             <div class="flex flex-col gap-10 border-t border-border pt-10 md:flex-row md:items-end md:justify-between">
                 <div>
-                    <x-eyebrow number="03" class="text-fg-muted" data-reveal>Selected work</x-eyebrow>
+                    <x-eyebrow number="04" class="text-fg-muted" data-reveal>Selected work</x-eyebrow>
                     <h2 data-split-lines class="mt-10 text-h1 font-medium leading-[1] tracking-[-0.035em]">
                         Recent <span class="accent">work.</span>
                     </h2>
@@ -205,12 +237,12 @@
 
             <div class="flex shrink-0 flex-col justify-between gap-12 px-5 py-24 sm:px-10 md:w-[46vw] md:py-28">
                 <div>
-                    <x-eyebrow number="04" class="text-fg-muted-inverse" data-reveal>How we work</x-eyebrow>
+                    <x-eyebrow number="05" class="text-fg-muted-inverse" data-reveal>How we work</x-eyebrow>
                     <h2 data-split-lines class="mt-10 text-h1 font-medium leading-[1] tracking-[-0.035em]">
                         Four steps, <span class="accent">every project.</span>
                     </h2>
                     <p data-reveal class="mt-8 max-w-md text-fg-muted-inverse">
-                        The same four-step process runs under every project - branding, packaging, pitch decks, social, brochures, UI/UX. What changes is what happens inside each step.
+                        The same four-step process runs under every project - websites, stores, CRMs, ERPs, SaaS and SEO. What changes is what happens inside each step.
                     </p>
                 </div>
                 <div class="flex items-end justify-between gap-8">
@@ -248,12 +280,12 @@
         <section id="journal" class="bg-paper px-5 py-28 text-ink sm:px-10 sm:py-40">
             <div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
                 <div>
-                    <x-eyebrow number="05" class="text-fg-muted" data-reveal>Journal</x-eyebrow>
+                    <x-eyebrow number="06" class="text-fg-muted" data-reveal>Journal</x-eyebrow>
                     <h2 data-split-lines class="mt-10 text-h1 font-medium leading-[1] tracking-[-0.035em]">
                         Notes from <span class="accent">the studio.</span>
                     </h2>
                     <p data-reveal class="mt-6 max-w-md text-fg-muted">
-                        Notes on branding, packaging, and design process - written from real projects, not generic listicles.
+                        Notes on building websites, business software and search visibility - written from real projects, not generic listicles.
                     </p>
                 </div>
                 <a href="{{ route('journal') }}" data-reveal class="link-line self-start text-sm md:self-auto">
@@ -284,7 +316,7 @@
                 Have a project <span class="accent">in mind?</span>
             </h2>
             <p data-reveal class="mt-8 max-w-md text-fg-muted-inverse">
-                Tell us what you’re working on. We’ll figure out the right service - or combination of services - together.
+                Tell us what you’re building. We’ll work out the right service - or combination of services - together.
             </p>
 
             <a href="{{ route('contact') }}" data-magnetic data-reveal data-cursor="Let's talk" class="group mt-14 flex size-40 flex-col items-center justify-center gap-2 rounded-full bg-paper text-ink transition-transform duration-700 ease-expo hover:scale-105 sm:size-48">

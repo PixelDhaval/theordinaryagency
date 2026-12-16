@@ -1,20 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'Our Process | How We Work | The Ordinary Agency')
-@section('description', 'From discovery to delivery - see exactly how a project with us works, step by step, before you book a call.')
+@section('title', 'Our Process | How We Build | The Ordinary Agency')
+@section('description', 'From discovery to launch and support: see exactly how a website, software or SEO project with us runs, step by step, before you book a call.')
 
 @php
     $steps = [
-        ['title' => 'Discovery', 'text' => 'We start by understanding your goals, audience, and the scope of what you need. For branding, that means your positioning and story. For UI/UX, it means your users and their flows. For packaging, it means your product and where it’ll be seen.'],
-        ['title' => 'Concept', 'text' => 'We explore a small number of strong directions rather than dozens of weak ones - so your feedback at this stage is focused and useful, not overwhelming.'],
-        ['title' => 'Design & Refinement', 'text' => 'We build out the chosen direction in full and refine it based on your feedback. This is where most of the back-and-forth happens, and where the work gets sharp.'],
-        ['title' => 'Delivery & Handoff', 'text' => 'You receive final files, guidelines, or documentation - whatever’s needed to put the work to use. Packaging projects get production-ready files; UI/UX projects get developer handoff; branding projects get a guidelines document.'],
+        ['title' => 'Discovery', 'text' => 'We start with your goals, users and constraints. For a website, that means your audience and the pages that already bring in traffic. For a CRM or ERP, it means sitting with the people who’ll use it every day. For SaaS, it means agreeing the smallest version worth launching.'],
+        ['title' => 'Design', 'text' => 'We plan the structure - sitemap, data model or user flows - then design the key screens. You review the plan and the designs before anything is built, so changes are cheap.'],
+        ['title' => 'Build', 'text' => 'We develop in short cycles and share working builds you can click through, not just status updates. Testing, integrations and SEO foundations happen during the build, not after it.'],
+        ['title' => 'Launch & Support', 'text' => 'We deploy, migrate data, set up redirects and monitoring, and walk your team through everything. After launch we stay on for fixes, improvements and the next phase.'],
     ];
 
     $needs = [
-        'A clear sense of your goals and audience',
-        'Any existing brand assets, if you have them',
-        'Timely feedback during review rounds - this is the biggest factor in keeping a project on schedule',
+        'A clear sense of your goals and who the product is for',
+        'Access to existing systems, data and accounts we’ll be working with',
+        'A single decision-maker for approvals',
+        'Timely feedback during reviews - this is the biggest factor in keeping a project on schedule',
     ];
 
     $pageSchema = [
@@ -22,7 +23,7 @@
         '@type' => 'WebPage',
         'name' => 'How we work',
         'url' => route('process'),
-        'description' => 'The four-step process behind every project: discovery, concept, design and refinement, delivery and handoff.',
+        'description' => 'The four-step process behind every project: discovery, design, build, and launch and support.',
         'isPartOf' => ['@id' => url('/').'#website'],
     ];
 @endphp
@@ -35,7 +36,7 @@
     <x-page-header
         :breadcrumbs="[['label' => 'Process']]"
         eyebrow="Process"
-        intro="The same four-step process runs under every project - branding, packaging, pitch decks, social, brochures, UI/UX. What changes is what happens inside each step."
+        intro="The same four-step process runs under every project - a website, an online store, a CRM or ERP, a SaaS product or an SEO engagement. What changes is what happens inside each step."
     >
         How we <span class="accent">work</span>
     </x-page-header>
@@ -75,7 +76,7 @@
                 <x-eyebrow class="text-fg-muted" data-reveal>Timelines</x-eyebrow>
                 <h2 data-split-lines class="mt-8 text-h1 font-medium leading-[1] tracking-[-0.035em]">How long <span class="accent">does it take?</span></h2>
                 <p data-reveal class="mt-6 max-w-lg text-fg-muted">
-                    Timelines vary by service - see each <a href="{{ route('services') }}" class="link-line text-ink">service page</a> for specifics, or ask directly on a call.
+                    Timelines depend on scope, and we agree a schedule with milestones after discovery. See each <a href="{{ route('services') }}" class="link-line text-ink">service page</a> for what drives the timeline, or ask directly on a call.
                 </p>
             </div>
             <div data-reveal>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use App\Models\Project;
+use App\Support\ProductCatalog;
 use App\Support\ServiceCatalog;
 use Illuminate\Http\Response;
 
@@ -11,10 +12,14 @@ class SitemapController extends Controller
 {
     public function index(): Response
     {
-        $urls = collect(['home', 'services', 'work', 'process', 'about', 'journal', 'contact'])
+        $urls = collect(['home', 'services', 'products', 'work', 'process', 'about', 'journal', 'contact'])
             ->map(fn (string $route) => ['loc' => route($route), 'lastmod' => null])
             ->merge(ServiceCatalog::all()->map(fn ($service) => [
                 'loc' => route('services.show', $service->slug),
+                'lastmod' => null,
+            ]))
+            ->merge(ProductCatalog::all()->map(fn ($product) => [
+                'loc' => route('products.show', $product->slug),
                 'lastmod' => null,
             ]))
             ->merge(Project::published()->where('noindex', false)->get(['slug', 'updated_at'])->map(fn (Project $project) => [
