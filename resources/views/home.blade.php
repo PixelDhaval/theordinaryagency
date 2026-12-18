@@ -153,6 +153,16 @@
             <li class="relative" aria-hidden="true"><span data-row-line class="absolute inset-x-0 top-0 block h-px origin-left bg-border"></span></li>
         </ul>
 
+        <p data-reveal class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm text-fg-muted">
+            <span>Close to home:</span>
+            <a href="{{ route('industries.manufacturing') }}" class="link-line text-ink">
+                Websites for manufacturers <x-phosphor-arrow-up-right-thin class="size-4" aria-hidden="true" />
+            </a>
+            <a href="{{ route('locations.ahmedabad') }}" class="link-line text-ink">
+                Businesses in Ahmedabad <x-phosphor-arrow-up-right-thin class="size-4" aria-hidden="true" />
+            </a>
+        </p>
+
         {{-- Cursor-following preview: a typographic panel per service (see seo/content/GRAPHICS.md). --}}
         <div data-service-preview class="pointer-events-none absolute left-0 top-0 z-20 hidden aspect-[4/5] w-[22vw] max-w-[340px] overflow-hidden opacity-0 lg:block" aria-hidden="true">
             @foreach ($services as $service)

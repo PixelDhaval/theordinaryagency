@@ -226,6 +226,18 @@
         </section>
     @endif
 
+    {{-- ─── Industry landing page (manufacturing proof projects only) ─── --}}
+    @if ($showsManufacturingLink)
+        <section class="bg-paper px-5 pt-28 text-ink sm:px-10 sm:pt-40">
+            <div class="flex flex-col gap-6 border-t border-border pt-10 md:flex-row md:items-center md:justify-between">
+                <p data-reveal class="max-w-xl text-h3 font-medium leading-[1.3] tracking-[-0.02em]">Run a manufacturing or B2B business in Gujarat?</p>
+                <a href="{{ route('industries.manufacturing') }}" data-reveal class="link-line self-start text-sm md:self-auto">
+                    Websites for manufacturers <x-phosphor-arrow-up-right-thin class="size-4" aria-hidden="true" />
+                </a>
+            </div>
+        </section>
+    @endif
+
     {{-- ─── Related work ─────────────────────────────────────── --}}
     @if ($relatedProjects->isNotEmpty())
         <section class="bg-paper px-5 pt-28 text-ink sm:px-10 sm:pt-40">

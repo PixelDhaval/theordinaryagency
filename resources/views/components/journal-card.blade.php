@@ -5,10 +5,18 @@
 <article {{ $attributes->class(['group']) }}>
     <a href="{{ route('journal.show', $post->slug) }}" data-cursor="Read" class="block">
         <div data-clip-reveal class="relative aspect-[4/3] overflow-hidden bg-ink/5">
-            <img src="{{ $post->cover_url }}"
-                 alt=""
-                 loading="lazy"
-                 class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-expo group-hover:scale-105">
+            @if ($post->cover_url)
+                <img src="{{ $post->cover_url }}"
+                     alt=""
+                     loading="lazy"
+                     class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-expo group-hover:scale-105">
+            @else
+                {{-- Typographic cover for articles without an image, in the style of the service graphics. --}}
+                <div class="absolute inset-0 flex flex-col justify-between bg-ink p-6 text-paper sm:p-8" aria-hidden="true">
+                    <span class="text-eyebrow uppercase tracking-[0.25em] text-fg-muted-inverse">{{ $post->category?->name ?? 'Journal' }}</span>
+                    <span class="line-clamp-4 font-display text-[clamp(1.5rem,2.6vw,2.5rem)] font-light leading-[1.05] tracking-[-0.02em] transition-transform duration-[1400ms] ease-expo group-hover:translate-x-2">{{ $post->title }}</span>
+                </div>
+            @endif
         </div>
 
         <div data-reveal class="mt-6">

@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
-    'category_id', 'title', 'slug', 'excerpt', 'body', 'cover_image', 'published_at',
+    'category_id', 'user_id', 'title', 'slug', 'excerpt', 'body', 'cover_image', 'published_at',
     'meta_title', 'meta_description', 'og_image', 'canonical_url', 'noindex',
 ])]
 class Post extends Model
@@ -47,6 +47,16 @@ class Post extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * The admin user who wrote the article.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     /** Live on the site: has a publish date that has already passed. */

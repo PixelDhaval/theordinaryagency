@@ -1,6 +1,7 @@
 <?php
 
 use App\Filament\Resources\ContactSubmissions\ContactSubmissionResource;
+use App\Filament\Resources\Posts\Pages\CreatePost;
 use App\Filament\Resources\Posts\PostResource;
 use App\Filament\Resources\Projects\ProjectResource;
 use App\Filament\Resources\Users\UserResource;
@@ -8,6 +9,7 @@ use App\Models\ContactSubmission;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\User;
+use Livewire\Livewire;
 
 test('guests are sent to the admin login', function () {
     $this->get(PostResource::getUrl('index'))->assertRedirect(route('filament.admin.auth.login'));
@@ -53,4 +55,15 @@ test('enquiries cannot be created from the admin', function () {
     expect(ContactSubmissionResource::canCreate())->toBeFalse()
         ->and(ContactSubmissionResource::hasPage('create'))->toBeFalse()
         ->and(ContactSubmissionResource::hasPage('edit'))->toBeFalse();
+});
+
+test('a new article is credited to the admin who writes it', function () {
+    $this->actingAs($author = User::factory()->create());
+
+    Livewire::test(CreatePost::class)
+        ->fillForm(['title' => 'Written in the admin', 'slug' => 'written-in-the-admin', 'body' => 'Some text.'])
+        ->call('create')
+        ->assertHasNoFormErrors();
+
+    expect(Post::where('slug', 'written-in-the-admin')->value('user_id'))->toBe($author->id);
 });

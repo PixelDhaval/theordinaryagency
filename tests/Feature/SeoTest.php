@@ -15,7 +15,8 @@ test('pages include canonical, open graph and organization schema', function () 
         ->assertSee('<link rel="canonical" href="'.route('services').'">', false)
         ->assertSee('<meta property="og:url" content="'.route('services').'">', false)
         ->assertSee('<meta name="twitter:card" content="summary_large_image">', false)
-        ->assertSee('"@type":"Organization"', false);
+        ->assertSee('"@type":"Organization"', false)
+        ->assertSee('"sameAs":["https://www.instagram.com/theordinaryagencyin/","https://www.linkedin.com/company/the-ordinary-agency/"]', false);
 });
 
 test('inner pages render breadcrumbs with matching schema', function () {
@@ -43,7 +44,7 @@ test('sitemap lists every page and service', function () {
         ->assertOk()
         ->assertHeader('Content-Type', 'application/xml');
 
-    collect(['home', 'services', 'products', 'work', 'process', 'about', 'journal', 'contact'])
+    collect(['home', 'services', 'industries.manufacturing', 'locations.ahmedabad', 'products', 'work', 'process', 'about', 'journal', 'contact'])
         ->each(fn (string $route) => $response->assertSee('<loc>'.route($route).'</loc>', false));
 
     ServiceCatalog::all()->each(

@@ -43,7 +43,7 @@ class JournalController extends Controller
 
     public function show(string $slug): View
     {
-        $post = Post::published()->with('category')->where('slug', $slug)->firstOrFail();
+        $post = Post::published()->with(['category', 'author'])->where('slug', $slug)->firstOrFail();
 
         $relatedPosts = Post::published()
             ->with('category')

@@ -250,6 +250,13 @@ html.js.has-cursor .cursor {
     list-style: decimal;
 }
 
+.prose-agency img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+}
+
 .prose-agency blockquote {
     border-left: 1px solid currentColor;
     padding-left: 1.25em;

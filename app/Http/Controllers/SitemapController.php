@@ -12,7 +12,7 @@ class SitemapController extends Controller
 {
     public function index(): Response
     {
-        $urls = collect(['home', 'services', 'products', 'work', 'process', 'about', 'journal', 'contact'])
+        $urls = collect(['home', 'services', 'industries.manufacturing', 'locations.ahmedabad', 'products', 'work', 'process', 'about', 'journal', 'contact'])
             ->map(fn (string $route) => ['loc' => route($route), 'lastmod' => null])
             ->merge(ServiceCatalog::all()->map(fn ($service) => [
                 'loc' => route('services.show', $service->slug),

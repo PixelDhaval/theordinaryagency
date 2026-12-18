@@ -2,6 +2,7 @@
 
 use App\Models\Post;
 use App\Models\Project;
+use App\Models\User;
 use App\Support\ProductCatalog;
 use App\Support\ServiceCatalog;
 
@@ -22,6 +23,8 @@ test('static pages render with their meta title', function (string $route, strin
     'process' => ['process', 'Our Process | How We Build | The Ordinary Agency'],
     'journal' => ['journal', 'Journal | Web, Software & SEO Notes | The Ordinary Agency'],
     'contact' => ['contact', 'Contact Us | Book a Call | The Ordinary Agency'],
+    'manufacturing industry' => ['industries.manufacturing', 'Websites for Manufacturers in Gujarat | The Ordinary Agency'],
+    'ahmedabad location' => ['locations.ahmedabad', 'Website Development Company Ahmedabad | The Ordinary Agency'],
 ]);
 
 test('every service page renders its own copy', function () {
@@ -117,6 +120,25 @@ test('published case studies and articles render', function () {
         ->assertSee($post->title)
         ->assertSee($post->category->name)
         ->assertSee('"@type":"BlogPosting"', false);
+});
+
+test('articles credit their author in the byline and the schema', function () {
+    $author = User::factory()->create(['name' => 'Asha Mehta']);
+    $post = Post::factory()->create(['user_id' => $author->id]);
+
+    $this->get(route('journal.show', $post->slug))
+        ->assertOk()
+        ->assertSee('By Asha Mehta')
+        ->assertSee('"author":{"@type":"Person","name":"Asha Mehta"', false);
+});
+
+test('articles without an author are credited to the studio', function () {
+    $post = Post::factory()->create(['user_id' => null]);
+
+    $this->get(route('journal.show', $post->slug))
+        ->assertOk()
+        ->assertDontSee('By ')
+        ->assertSee('"author":{"@id":"'.url('/').'#organization"}', false);
 });
 
 test('drafts and scheduled entries are not publicly reachable', function () {

@@ -213,6 +213,13 @@ class ServiceCatalog
                         ],
                         'points' => [],
                     ],
+                    [
+                        'title' => 'Built for manufacturers',
+                        'paragraphs' => [
+                            'For manufacturers, the content that matters is the product catalogue: categories, products, specifications and downloadable datasheets, each with its own enquiry. We model that catalogue in the CMS, so your team adds a new product the same day it’s ready to sell. See [websites for manufacturers](/industries/manufacturing).',
+                        ],
+                        'points' => [],
+                    ],
                 ],
                 'cost_drivers' => [
                     ['label' => 'Number of content types', 'text' => 'pages, posts, case studies, team members and listings each need their own fields and templates.'],
@@ -233,6 +240,7 @@ class ServiceCatalog
                     ['question' => 'Is WordPress secure?', 'answer' => 'WordPress is as secure as its upkeep. We keep plugins to a minimum, use maintained ones only, and offer update plans. If that upkeep isn’t realistic for you, a custom admin may be the better fit.'],
                     ['question' => 'Will the CMS handle SEO?', 'answer' => 'Every page gets editable titles, descriptions, social images and indexing controls, plus an automatic XML sitemap.'],
                     ['question' => 'Do you provide training?', 'answer' => 'Yes, a live walkthrough for your editors plus a short written guide they can come back to.'],
+                    ['question' => 'Do you build CMS websites for businesses in Ahmedabad?', 'answer' => 'Yes. We’re [based in Ahmedabad](/website-development-company-ahmedabad) and meet clients across the city, Gandhinagar and the nearby industrial estates. For manufacturers, we build [catalogue websites](/industries/manufacturing) with spec sheets and an enquiry on every product.'],
                 ],
                 'related' => ['slug' => 'seo', 'heading' => 'Publishing a lot?', 'text' => 'Pair your CMS with an SEO content strategy, so every post has a job to do.'],
                 'cta' => 'Start your CMS website',

@@ -15,7 +15,9 @@
         'dateModified' => ($post->updated_at ?? $post->published_at)->toIso8601String(),
         'articleSection' => $post->category?->name,
         'timeRequired' => 'PT'.$post->reading_time.'M',
-        'author' => ['@id' => url('/').'#organization'],
+        'author' => $post->author
+            ? ['@type' => 'Person', 'name' => $post->author->name, 'worksFor' => ['@id' => url('/').'#organization']]
+            : ['@id' => url('/').'#organization'],
         'publisher' => ['@id' => url('/').'#organization'],
     ]);
 @endphp
@@ -49,6 +51,10 @@
             <x-breadcrumbs :items="[['label' => 'Journal', 'url' => route('journal')], ['label' => $post->title]]" data-reveal />
 
             <p data-reveal class="mt-16 flex flex-wrap items-center gap-3 text-eyebrow uppercase tracking-[0.2em] text-fg-muted">
+                @if ($post->author)
+                    <span>By {{ $post->author->name }}</span>
+                    <span class="h-px w-4 bg-current opacity-40"></span>
+                @endif
                 @if ($post->category)
                     <a href="{{ route('journal', ['category' => $post->category->slug]) }}" class="link-line">{{ $post->category->name }}</a>
                     <span class="h-px w-4 bg-current opacity-40"></span>

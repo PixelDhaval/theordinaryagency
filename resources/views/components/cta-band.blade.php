@@ -3,6 +3,8 @@
     'text' => null,
     'label' => 'Book a call',
     'href' => null,
+    'secondaryLabel' => null,
+    'secondaryHref' => null,
 ])
 
 <section class="bg-ink px-5 py-28 text-paper sm:px-10 sm:py-40">
@@ -14,8 +16,13 @@
                 <p data-reveal class="mt-6 max-w-md text-fg-muted-inverse">{{ $text }}</p>
             @endif
         </div>
-        <div data-reveal>
+        <div data-reveal class="flex flex-wrap items-center gap-x-8 gap-y-6">
             <x-button :href="$href ?? route('contact')" variant="light">{{ $label }}</x-button>
+            @if ($secondaryLabel && $secondaryHref)
+                <a href="{{ $secondaryHref }}" target="_blank" rel="noopener" class="link-line inline-flex items-center gap-2 text-sm">
+                    {{ $secondaryLabel }} <x-phosphor-arrow-up-right-thin class="size-4" aria-hidden="true" />
+                </a>
+            @endif
         </div>
     </div>
 </section>

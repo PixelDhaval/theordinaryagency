@@ -51,6 +51,12 @@ We run this setup ourselves. This website's journal and case studies are managed
 
 ---
 
+## Built for manufacturers
+
+For manufacturers, the content that matters is the product catalogue: categories, products, specifications and downloadable datasheets, each with its own enquiry. We model that catalogue in the CMS, so your team adds a new product the same day it's ready to sell. See [websites for manufacturers](/industries/manufacturing).
+
+---
+
 ## What affects cost and timeline
 
 We quote a fixed price after a discovery call, based on:
@@ -88,6 +94,9 @@ Every page gets editable titles, descriptions, social images and indexing contro
 
 **Do you provide training?**
 Yes, a live walkthrough for your editors plus a short written guide they can come back to.
+
+**Do you build CMS websites for businesses in Ahmedabad?**
+Yes. We're [based in Ahmedabad](/website-development-company-ahmedabad) and meet clients across the city, Gandhinagar and the nearby industrial estates. For manufacturers, we build [catalogue websites](/industries/manufacturing) with spec sheets and an enquiry on every product.
 
 ---
 

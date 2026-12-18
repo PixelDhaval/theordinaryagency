@@ -36,6 +36,8 @@
                     @foreach (\App\Support\ServiceCatalog::all() as $service)
                         <li><a href="{{ route('services.show', $service->slug) }}" class="link-line">{{ $service->name }}</a></li>
                     @endforeach
+                    <li class="pt-2.5"><a href="{{ route('industries.manufacturing') }}" class="link-line">Websites for manufacturers</a></li>
+                    <li><a href="{{ route('locations.ahmedabad') }}" class="link-line">Website development in Ahmedabad</a></li>
                 </ul>
             </div>
 

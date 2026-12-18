@@ -34,6 +34,9 @@ class PostsTable
                     ->sortable()
                     ->limit(60)
                     ->description(fn (Post $record): ?string => $record->excerpt ? str($record->excerpt)->limit(80) : null),
+                TextColumn::make('author.name')
+                    ->label('Author')
+                    ->toggleable(),
                 TextColumn::make('category.name')
                     ->badge()
                     ->color('gray'),

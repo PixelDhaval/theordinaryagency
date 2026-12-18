@@ -44,6 +44,13 @@
                 <x-eyebrow class="text-fg-muted" data-reveal>Tell us about your project</x-eyebrow>
 
                 @if (session('contact_status'))
+                    @push('head')
+                        <script>
+                            if (typeof gtag === 'function') {
+                                gtag('event', 'generate_lead', { form_name: 'contact', service: @js(session('contact_lead_service') ?? 'Not specified') });
+                            }
+                        </script>
+                    @endpush
                     <div role="status" class="mt-8 flex items-start gap-4 border border-ink p-6">
                         <x-phosphor-check-circle-thin class="size-7 shrink-0" aria-hidden="true" />
                         <p class="text-h3 leading-snug tracking-[-0.01em]">{{ session('contact_status') }}</p>

@@ -59,6 +59,14 @@ class PostForm
                             ->label('Publish date')
                             ->native(false)
                             ->helperText('Empty keeps it as a draft. A future date schedules it.'),
+                        Select::make('user_id')
+                            ->label('Author')
+                            ->relationship('author', 'name')
+                            ->default(fn (): ?int => auth()->id())
+                            ->required()
+                            ->searchable()
+                            ->preload()
+                            ->helperText('Shown on the article. Defaults to you.'),
                         Select::make('category_id')
                             ->label('Category')
                             ->relationship('category', 'name')

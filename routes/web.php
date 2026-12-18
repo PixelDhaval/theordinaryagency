@@ -3,6 +3,7 @@
 use App\Http\Controllers\ContactSubmissionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JournalController;
+use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SitemapController;
@@ -25,6 +26,9 @@ foreach (ServiceCatalog::retiredSlugs() as $retiredSlug => $destination) {
 
 Route::get('/services', [ServiceController::class, 'index'])->name('services');
 Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
+
+Route::get('/industries/manufacturing', [LandingPageController::class, 'manufacturing'])->name('industries.manufacturing');
+Route::get('/website-development-company-ahmedabad', [LandingPageController::class, 'ahmedabad'])->name('locations.ahmedabad');
 
 Route::get('/products', [ProductController::class, 'index'])->name('products');
 Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');

@@ -62,6 +62,7 @@ class WorkController extends Controller
                 ->when($nextSlug, fn ($query, string $slug) => $query->where('slug', '!=', $slug))
                 ->take(2)
                 ->get(),
+            'showsManufacturingLink' => in_array($project->slug, LandingPageController::MANUFACTURING_PROOF, true),
         ]);
     }
 }
