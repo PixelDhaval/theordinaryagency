@@ -9,6 +9,8 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\WorkController;
 use App\Support\ServiceCatalog;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -36,8 +38,15 @@ Route::get('/products/{slug}', [ProductController::class, 'show'])->name('produc
 Route::get('/work', [WorkController::class, 'index'])->name('work');
 Route::get('/work/{slug}', [WorkController::class, 'show'])->name('work.show');
 
-Route::get('/journal', [JournalController::class, 'index'])->name('journal');
-Route::get('/journal/{slug}', [JournalController::class, 'show'])->name('journal.show');
+Route::get('/blog', [JournalController::class, 'index'])->name('journal');
+Route::get('/blog/{slug}', [JournalController::class, 'show'])->name('journal.show');
+
+Route::get('/journal/{slug?}', function (Request $request, ?string $slug = null): RedirectResponse {
+    $destination = $slug === null ? route('journal') : route('journal.show', $slug);
+    $query = $request->getQueryString();
+
+    return redirect()->to($destination.($query ? '?'.$query : ''), 301);
+});
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');

@@ -103,4 +103,4 @@ Through trade fairs, B2B marketplaces, referrals and search. Wherever they find 
 
 ## Preparing for export buyers?
 
-Start with our [12-point checklist for manufacturer websites](/journal/manufacturing-company-website-checklist), then add the export details above. Our page on [websites for manufacturers](/industries/manufacturing) shows how we build both into one site your team can update.
+Start with our [12-point checklist for manufacturer websites](/blog/manufacturing-company-website-checklist), then add the export details above. Our page on [websites for manufacturers](/industries/manufacturing) shows how we build both into one site your team can update.

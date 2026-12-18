@@ -74,7 +74,7 @@ Yes, if each product has its own page with useful detail, and titles and descrip
 
 ### What should a manufacturer's website include?
 
-A catalogue with a page per product, spec tables, datasheets, certifications, plant and capacity details, and an enquiry on every page. Our [12-point checklist](/journal/manufacturing-company-website-checklist) goes through each one.
+A catalogue with a page per product, spec tables, datasheets, certifications, plant and capacity details, and an enquiry on every page. Our [12-point checklist](/blog/manufacturing-company-website-checklist) goes through each one.
 
 ## Ready to add the showroom?
 

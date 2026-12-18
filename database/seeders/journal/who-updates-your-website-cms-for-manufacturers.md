@@ -29,7 +29,7 @@ We've built this way for very different businesses. Skrutim Infra publishes new 
 
 Page builders let you change anything, which sounds ideal. In practice, it means every new product page is built by hand, a little differently each time, and it's easy to break a layout by accident. Specs end up in different formats, so filters can't work.
 
-A CMS built around your catalogue works the other way. Each category has a form with the right fields, so a new product is entered the same way every time and the page builds itself. Your team gets less freedom to break things and more speed to publish. We wrote about the trade-offs in [how to choose a CMS](/journal/how-to-choose-a-cms-for-a-business-website).
+A CMS built around your catalogue works the other way. Each category has a form with the right fields, so a new product is entered the same way every time and the page builds itself. Your team gets less freedom to break things and more speed to publish. We wrote about the trade-offs in [how to choose a CMS](/blog/how-to-choose-a-cms-for-a-business-website).
 
 ## Who on your team should update the site?
 
@@ -71,7 +71,7 @@ Try the buyer's test. Open your website on your phone and check five things a bu
 4. Do the phone number and WhatsApp link work?
 5. Is the careers page showing jobs you're actually hiring for?
 
-If any answer is no, that's what buyers are seeing today. Our [12-point checklist](/journal/manufacturing-company-website-checklist) covers the rest of what a manufacturer's site needs.
+If any answer is no, that's what buyers are seeing today. Our [12-point checklist](/blog/manufacturing-company-website-checklist) covers the rest of what a manufacturer's site needs.
 
 ## Common questions
 

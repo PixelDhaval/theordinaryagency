@@ -34,7 +34,7 @@ English usually comes first for export buyers. Each extra language, such as Hind
 
 ### Content readiness
 
-This one surprises people. If your product photos, specs, datasheets and certificates are ready, the build moves fast. If they need to be gathered, written or photographed, that work has to happen somewhere, and it often sets the timeline. Our [content checklist](/journal/website-content-checklist) shows what to collect.
+This one surprises people. If your product photos, specs, datasheets and certificates are ready, the build moves fast. If they need to be gathered, written or photographed, that work has to happen somewhere, and it often sets the timeline. Our [content checklist](/blog/website-content-checklist) shows what to collect.
 
 ### Extras
 

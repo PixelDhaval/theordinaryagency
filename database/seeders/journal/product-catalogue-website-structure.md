@@ -92,4 +92,4 @@ Yes. With a CMS built around your catalogue, adding a product means filling in t
 
 ## Planning your catalogue?
 
-Our [12-point checklist for manufacturer websites](/journal/manufacturing-company-website-checklist) covers what else the site needs, and our page on [websites for manufacturers](/industries/manufacturing) shows how we build the catalogue and admin together.
+Our [12-point checklist for manufacturer websites](/blog/manufacturing-company-website-checklist) covers what else the site needs, and our page on [websites for manufacturers](/industries/manufacturing) shows how we build the catalogue and admin together.

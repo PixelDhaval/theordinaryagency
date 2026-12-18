@@ -41,7 +41,7 @@ class PostForm
                             ->maxLength(255)
                             ->alphaDash()
                             ->unique(ignoreRecord: true)
-                            ->prefix('/journal/'),
+                            ->prefix('/blog/'),
                         Textarea::make('excerpt')
                             ->rows(3)
                             ->maxLength(300)

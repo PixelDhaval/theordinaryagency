@@ -195,7 +195,7 @@ Keep this native and dependency-free: use the browser's View Transitions API (`d
 | **Service card** | Title (H3) + 2–3 line description + text-link CTA. No icons - services are differentiated by name, segment and copy alone; service and product heroes use the typographic `x-system-diagram` panel instead of photography (spec: `seo/content/GRAPHICS.md`), matching the brief's instruction to avoid "vague" category icons competitors use. |
 | **Work card** | Image (grayscale per §7) + client/project name + discipline tag (`--text-small`, `--color-fg-muted`) + one-line outcome. Links to `/work/{slug}`. |
 | **Journal card** | Title + excerpt + category tag + date, same visual weight as work cards for consistency. |
-| **Filter bar** (`/work`, `/journal`) | Plain text pills, active state = underline, not a filled badge - avoids introducing a second "selected" color. |
+| **Filter bar** (`/work`, `/blog`) | Plain text pills, active state = underline, not a filled badge - avoids introducing a second "selected" color. |
 | **Footer** | Dark section (`--color-bg-inverse`), `logo-dark.png`, sitemap links, contact fallback. Mirrors the closing-CTA dark band on the homepage so the last thing a visitor sees before and after the footer is visually continuous. |
 | **Dark CTA band** | Used for homepage "Have a project in mind?" closing section and any mid-page proof/clients band - full-bleed `--color-bg-inverse`, large centered headline, single ghost button in inverse colors. |
 
@@ -211,7 +211,7 @@ Mapped directly to the finished copy in `content/pages/`, not re-invented:
 - **Work (`/work`)** - Filter bar (§8) + work card grid (§8). Grid is the whole page; keep chrome minimal so images carry it.
 - **Process (`/process`)** - Four numbered sections (Discovery/Concept/Design & Refinement/Delivery), rendered as a vertical timeline using the divider rule from §5 between steps rather than cards - this page is sequential, not a grid.
 - **About (`/about`)** - Story section, philosophy quote-style callout (reuse the exact "nothing on the page that isn't earning its place" line as a pull-quote - it's the brand's clearest articulation of itself), team grid (conditional on real names/photos per the content brief), links out to work/process.
-- **Journal (`/journal`)** - Same filter + grid pattern as Work, using journal cards (§8).
+- **Blog (`/blog`, formerly `/journal`, which 301-redirects)** - Same filter + grid pattern as Work, using journal cards (§8).
 - **Contact (`/contact`)** - Light page, no hero. Scheduler embed placeholder, "what to expect" text block, direct-contact fallback. Keep this page the fastest-loading, lowest-motion page on the site - it's the conversion endpoint, don't make someone wait on it.
 
 ---

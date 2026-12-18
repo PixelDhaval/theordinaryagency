@@ -32,7 +32,7 @@ Keep the full PDF datasheet or brochure attached to each product, so an engineer
 
 ### 6. An enquiry on every product
 
-Every product page should end in an enquiry button that carries the product name with it. You know what the buyer wants before you call back, and the buyer doesn't have to explain it twice. We covered the options in detail in [WhatsApp, call or form?](/journal/b2b-website-enquiries-whatsapp-call-or-form)
+Every product page should end in an enquiry button that carries the product name with it. You know what the buyer wants before you call back, and the buyer doesn't have to explain it twice. We covered the options in detail in [WhatsApp, call or form?](/blog/b2b-website-enquiries-whatsapp-call-or-form)
 
 ### 7. WhatsApp and click-to-call
 
@@ -62,7 +62,7 @@ Your catalogue changes all the time: a new product, a revised spec, a renewed ce
 
 Points 3 to 6: separate product pages, readable specs, datasheets and product-level enquiries. They answer the questions buyers have when they arrive, and they're the ones a brochure-style site usually lacks. Run the list against your own site and a few competitors' sites, and start where the gaps are.
 
-If you're preparing for a new site, our [content checklist](/journal/website-content-checklist) covers what to gather before you start.
+If you're preparing for a new site, our [content checklist](/blog/website-content-checklist) covers what to gather before you start.
 
 ## How do you use this checklist?
 

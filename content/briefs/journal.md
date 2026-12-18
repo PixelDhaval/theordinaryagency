@@ -25,12 +25,12 @@ As a hub page for future articles, this index should support filtering/categoriz
 ### Winning Outline
 
 **H1:** Blog
-**URL Slug:** /journal
+**URL Slug:** /blog (old /journal URLs 301-redirect)
 **Target Word Count:** ~300-500 words (index page; depth lives in individual articles)
 
 - **Intro (60-80 words):** What this journal covers and why (content pillars stated plainly).
 - **Category filter (functional, minimal copy):** 3-4 content pillars as filter tags.
-- **Article grid (short excerpts, ~20-30 words per post):** Title, one-line excerpt, category tag, date. Links to /journal/{slug}.
+- **Article grid (short excerpts, ~20-30 words per post):** Title, one-line excerpt, category tag, date. Links to /blog/{slug}.
 - **Closing line (optional, 20-30 words):** Subscribe/follow prompt if applicable, or simple CTA back to /contact.
 
 ### Recommended Meta Tags
@@ -49,6 +49,6 @@ Clearly stated content pillars plus a stated editorial point of view (writing fr
 - Content pillars stated here must be ones the studio can realistically sustain with real posts, not aspirational categories left empty
 
 ### Internal Linking Opportunities
-- Each article card → /journal/{slug} (anchor: article title)
+- Each article card → /blog/{slug} (anchor: article title)
 - "See our work" → /work (anchor: "our work") as a cross-link from a content-focused page to proof-focused page
 - Closing CTA → /contact (anchor: "get in touch")

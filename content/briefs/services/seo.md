@@ -34,4 +34,4 @@ Developers doing SEO: audits *and* fixes in one team. A documented audit method 
 An anonymised sample audit · named SEO lead · cited Google guidance (Search Essentials).
 
 ### Internal Linking
-→ website-development · → ecommerce-development · → cms-website-development · → /journal · → /contact?service=SEO
+→ website-development · → ecommerce-development · → cms-website-development · → /blog · → /contact?service=SEO

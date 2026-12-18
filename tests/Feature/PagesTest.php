@@ -61,6 +61,14 @@ test('retired design service urls permanently redirect to the new structure', fu
     'ui/ux' => ['/services/ui-ux-design', '/services/website-development'],
 ]);
 
+test('old journal urls permanently redirect to the blog and keep their filters', function (string $from, string $to) {
+    $this->get($from)->assertMovedPermanently()->assertRedirect($to);
+})->with([
+    'index' => ['/journal', '/blog'],
+    'article' => ['/journal/some-article', '/blog/some-article'],
+    'filtered page' => ['/journal?category=seo&page=2', '/blog?category=seo&page=2'],
+]);
+
 test('every product page renders its copy and software schema', function () {
     ProductCatalog::all()->each(function ($product) {
         $this->get(route('products.show', $product->slug))
@@ -102,7 +110,7 @@ test('unknown slugs return the custom 404 page', function (string $url) {
     'service' => '/services/not-a-service',
     'product' => '/products/not-a-product',
     'project' => '/work/not-a-project',
-    'post' => '/journal/not-a-post',
+    'post' => '/blog/not-a-post',
     'page' => '/definitely-not-a-page',
 ]);
 

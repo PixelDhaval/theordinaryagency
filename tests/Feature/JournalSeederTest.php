@@ -99,8 +99,8 @@ test('journal articles link only to pages and images that exist, and only to art
                 expect(public_path($path))->toBeFile();
             } elseif (str_starts_with($path, '/work/')) {
                 expect($caseStudies)->toContain(substr($path, 6));
-            } elseif (str_starts_with($path, '/journal/')) {
-                $target = JournalSeeder::POSTS[substr($path, 9)] ?? null;
+            } elseif (str_starts_with($path, '/blog/')) {
+                $target = JournalSeeder::POSTS[substr($path, 6)] ?? null;
 
                 expect($target)->not->toBeNull("{$slug} links to an unknown article: {$path}")
                     ->and($target['published_at'] <= $post['published_at'])->toBeTrue("{$slug} links to {$path} before it is published");
