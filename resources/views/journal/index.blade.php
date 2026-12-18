@@ -6,7 +6,7 @@
     $pageSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'Blog',
-        'name' => 'The Ordinary Agency Journal',
+        'name' => 'The Ordinary Agency Blog',
         'url' => route('journal'),
         'publisher' => ['@id' => url('/').'#organization'],
         'blogPost' => $posts->getCollection()->map(fn ($post) => [
@@ -18,7 +18,7 @@
     ];
 @endphp
 
-@section('title', ($activeCategory ? $activeCategory->name.' - ' : '').'Journal | Web, Software & SEO Notes | The Ordinary Agency'.($posts->currentPage() > 1 ? ' - Page '.$posts->currentPage() : ''))
+@section('title', ($activeCategory ? $activeCategory->name.' - ' : '').'Blog | Web, Software & SEO Notes | The Ordinary Agency'.($posts->currentPage() > 1 ? ' - Page '.$posts->currentPage() : ''))
 @section('description', 'Notes on websites, business software and SEO from our studio - real thinking from real projects, not generic tips.')
 @section('canonical', request()->fullUrlWithoutQuery(['q']))
 @if ($search !== '')
@@ -31,8 +31,8 @@
 
 @section('content')
     <x-page-header
-        :breadcrumbs="$activeCategory ? [['label' => 'Journal', 'url' => route('journal')], ['label' => $activeCategory->name]] : [['label' => 'Journal']]"
-        eyebrow="Journal"
+        :breadcrumbs="$activeCategory ? [['label' => 'Blog', 'url' => route('journal')], ['label' => $activeCategory->name]] : [['label' => 'Blog']]"
+        eyebrow="Blog"
         intro="Notes on building websites, business software and search visibility - written from real projects, not generic listicles."
     >
         Notes from <span class="accent">the studio</span>

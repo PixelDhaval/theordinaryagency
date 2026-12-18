@@ -22,7 +22,7 @@
     ]);
 @endphp
 
-@section('title', $post->seoTitle($post->title.' | The Ordinary Agency Journal'))
+@section('title', $post->seoTitle($post->title.' | The Ordinary Agency Blog'))
 @section('description', $post->seoDescription($post->excerpt) ?? '')
 @section('canonical', $canonical)
 @section('og_type', 'article')
@@ -48,7 +48,7 @@
 @section('content')
     <article>
         <header class="bg-paper px-5 pb-16 pt-32 text-ink sm:px-10 sm:pb-20 sm:pt-40">
-            <x-breadcrumbs :items="[['label' => 'Journal', 'url' => route('journal')], ['label' => $post->title]]" data-reveal />
+            <x-breadcrumbs :items="[['label' => 'Blog', 'url' => route('journal')], ['label' => $post->title]]" data-reveal />
 
             <p data-reveal class="mt-16 flex flex-wrap items-center gap-3 text-eyebrow uppercase tracking-[0.2em] text-fg-muted">
                 @if ($post->author)

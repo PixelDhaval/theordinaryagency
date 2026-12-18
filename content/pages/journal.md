@@ -1,10 +1,10 @@
 <!--
-Meta Title: Journal | Design Insights from The Ordinary Agency
+Meta Title: Blog | Web, Software & SEO Notes | The Ordinary Agency
 Meta Description: Notes on branding, packaging, and design process from our studio - real thinking from real projects, not generic tips.
 URL: /journal
 -->
 
-# Journal
+# Blog
 
 Notes on branding, packaging, and design process - written from real projects, not generic listicles.
 

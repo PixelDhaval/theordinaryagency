@@ -1,6 +1,6 @@
 > **Superseded targeting (2026-12-08 repositioning).** The studio moved from branding/design services to web, software and SEO services plus its own products (FinZero, The Vow Theory). The analysis below is kept for history; current targets are:
 > - **Primary keyword:** web development / SEO blog
-> - **Title:** Journal | Web, Software & SEO Notes | The Ordinary Agency
+> - **Title:** Blog | Web, Software & SEO Notes | The Ordinary Agency
 > - **Notes:** 3 clusters per seo/plan/CONTENT-CALENDAR.md
 > - Full strategy, keyword map and E-E-A-T review: `seo/` (gitignored working folder) and `content/pages/journal.md`.
 
@@ -24,7 +24,7 @@ As a hub page for future articles, this index should support filtering/categoriz
 
 ### Winning Outline
 
-**H1:** Journal
+**H1:** Blog
 **URL Slug:** /journal
 **Target Word Count:** ~300-500 words (index page; depth lives in individual articles)
 

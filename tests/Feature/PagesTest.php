@@ -21,7 +21,7 @@ test('static pages render with their meta title', function (string $route, strin
     'products' => ['products', 'Our Products: FinZero & The Vow Theory | The Ordinary Agency'],
     'work' => ['work', 'Our Work | Website, Software & SEO Case Studies'],
     'process' => ['process', 'Our Process | How We Build | The Ordinary Agency'],
-    'journal' => ['journal', 'Journal | Web, Software & SEO Notes | The Ordinary Agency'],
+    'journal' => ['journal', 'Blog | Web, Software & SEO Notes | The Ordinary Agency'],
     'contact' => ['contact', 'Contact Us | Book a Call | The Ordinary Agency'],
     'manufacturing industry' => ['industries.manufacturing', 'Websites for Manufacturers in Gujarat | The Ordinary Agency'],
     'ahmedabad location' => ['locations.ahmedabad', 'Website Development Company Ahmedabad | The Ordinary Agency'],

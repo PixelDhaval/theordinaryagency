@@ -285,12 +285,12 @@
         </div>
     </section>
 
-    {{-- ─── Journal ──────────────────────────────────────────── --}}
+    {{-- ─── Blog ─────────────────────────────────────────────── --}}
     @if ($posts->isNotEmpty())
         <section id="journal" class="bg-paper px-5 py-28 text-ink sm:px-10 sm:py-40">
             <div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
                 <div>
-                    <x-eyebrow number="06" class="text-fg-muted" data-reveal>Journal</x-eyebrow>
+                    <x-eyebrow number="06" class="text-fg-muted" data-reveal>Blog</x-eyebrow>
                     <h2 data-split-lines class="mt-10 text-h1 font-medium leading-[1] tracking-[-0.035em]">
                         Notes from <span class="accent">the studio.</span>
                     </h2>
