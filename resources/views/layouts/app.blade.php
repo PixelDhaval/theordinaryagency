@@ -5,7 +5,7 @@
         ['label' => 'Work', 'route' => 'work'],
         ['label' => 'Process', 'route' => 'process'],
         ['label' => 'About', 'route' => 'about'],
-        ['label' => 'Journal', 'route' => 'journal'],
+        ['label' => 'Blog', 'route' => 'journal'],
         ['label' => 'Contact', 'route' => 'contact'],
     ];
 @endphp

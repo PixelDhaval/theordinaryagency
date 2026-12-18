@@ -6,7 +6,7 @@
         </a>
 
         <nav class="pointer-events-auto hidden items-center gap-9 lg:flex" aria-label="Primary">
-            @foreach (array_slice($navigation, 0, 5) as $item)
+            @foreach (array_filter($navigation, fn (array $item): bool => $item['route'] !== 'contact') as $item)
                 <a href="{{ route($item['route']) }}" class="roll text-sm" @if (request()->routeIs($item['route'], $item['route'].'.*')) aria-current="page" @endif>
                     <span>{{ $item['label'] }}</span>
                     <span aria-hidden="true">{{ $item['label'] }}</span>
